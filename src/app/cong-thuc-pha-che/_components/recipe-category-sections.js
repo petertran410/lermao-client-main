@@ -128,7 +128,7 @@ const RecipeCategorySections = ({ title, sections = [], uncategorized = [] }) =>
       ))}
 
       {uncategorized.length > 0 && (
-        <RecipeSection title="Công thức khác" href={ALL_RECIPES_HREF} articles={uncategorized} />
+        <RecipeSection title="Công Thức Khác" href={ALL_RECIPES_HREF} articles={uncategorized} />
       )}
     </Flex>
   </Flex>
