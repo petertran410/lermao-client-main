@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useQueryMenuCategories } from '@/services/category.service';
+import { useQueryRecipeMenuCategories } from '@/services/news-category.service';
 import CartHeader from './_components/cart-header';
 import CartHeaderMobile from './_components/cart-header-mobile';
 
@@ -29,6 +30,7 @@ const Header = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const { data: menuCategories = [] } = useQueryMenuCategories();
+  const { data: recipeCategories = [] } = useQueryRecipeMenuCategories();
 
   const closeDropdown = () => {
     setOpenDropdown(null);
@@ -55,7 +57,8 @@ const Header = () => {
     },
     {
       title: 'Công Thức',
-      href: '/cong-thuc-pha-che'
+      href: '/cong-thuc-pha-che',
+      dropdownItems: recipeCategories
     },
     {
       title: 'Workshop Pha Chế',
@@ -70,6 +73,125 @@ const Header = () => {
     //   href: '/lien-he'
     // }
   ];
+
+  // Render function (không phải component con): component khai báo trong Header sẽ bị remount
+  // mỗi lần state hover đổi, làm dropdown nháy. Dùng chung cho menu trái và menu phải trên desktop.
+  const renderDesktopMenuItem = (item) => {
+    const { title, href, dropdownItems } = item;
+    const isActive = pathname === href;
+    const hasDropdown = dropdownItems?.length > 0;
+    return (
+      <Box
+        key={title}
+        pos="relative"
+        onMouseEnter={hasDropdown ? () => setOpenDropdown(title) : undefined}
+        onMouseLeave={hasDropdown ? closeDropdown : undefined}
+      >
+        <Link href={href} onClick={hasDropdown ? closeDropdown : undefined}>
+          <Box
+            px="18px"
+            py="10px"
+            borderBottom="1px solid"
+            borderColor={isActive ? 'main.1' : 'transparent'}
+            data-group
+          >
+            <Text
+              fontWeight={700}
+              fontSize={16}
+              color={isActive ? 'main.1' : undefined}
+              _groupHover={{ color: 'main.1' }}
+              transitionDuration="250ms"
+              whiteSpace="nowrap"
+            >
+              {title}
+            </Text>
+          </Box>
+        </Link>
+
+        {/* Dropdown cấp 1: danh mục cha */}
+        {hasDropdown && openDropdown === title && (
+          <Box
+            pos="absolute"
+            top="100%"
+            left={0}
+            bg="white"
+            border="1px solid #e2e8f0"
+            borderRadius="8px"
+            boxShadow="0 10px 25px rgba(0,0,0,0.15)"
+            py={2}
+            minW="280px"
+            zIndex={1001}
+          >
+            {dropdownItems.map((category) => {
+              const hasSub = category.children.length > 0;
+              return (
+                <Box
+                  key={category.id}
+                  pos="relative"
+                  onMouseEnter={() => setOpenSubmenu(hasSub ? category.id : null)}
+                  onMouseLeave={() => setOpenSubmenu(null)}
+                >
+                  <Link href={category.href} onClick={closeDropdown}>
+                    <Flex
+                      align="center"
+                      justify="space-between"
+                      px={4}
+                      py={3}
+                      color="gray.700"
+                      _hover={{ bg: 'gray.200', color: 'black' }}
+                      transition="all 0.2s ease"
+                    >
+                      <Text as="span" fontSize={16}>
+                        {category.name}
+                      </Text>
+                      {hasSub && (
+                        <Text as="span" ml={2} fontSize={14} color="gray.500">
+                          ›
+                        </Text>
+                      )}
+                    </Flex>
+                  </Link>
+
+                  {/* Flyout cấp 2: danh mục con */}
+                  {hasSub && openSubmenu === category.id && (
+                    <Box
+                      pos="absolute"
+                      top={0}
+                      left="100%"
+                      bg="white"
+                      border="1px solid #e2e8f0"
+                      borderRadius="8px"
+                      boxShadow="0 10px 25px rgba(0,0,0,0.15)"
+                      py={2}
+                      minW="260px"
+                      maxH="400px"
+                      overflowY="auto"
+                      zIndex={1002}
+                    >
+                      {category.children.map((child) => (
+                        <Link key={child.id} href={child.href} onClick={closeDropdown}>
+                          <Box
+                            px={4}
+                            py={3}
+                            fontSize={16}
+                            color="gray.700"
+                            _hover={{ bg: 'gray.200', color: 'black' }}
+                            transition="all 0.2s ease"
+                          >
+                            {child.name}
+                          </Box>
+                        </Link>
+                      ))}
+                    </Box>
+                  )}
+                </Box>
+              );
+            })}
+          </Box>
+        )}
+      </Box>
+    );
+  };
 
   return (
     <Box>
@@ -89,122 +211,7 @@ const Header = () => {
       >
         {/* Left menu */}
         <Flex flex={1} justify="flex-end" gap="8px" pr="32px">
-          {MENU_LIST.slice(0, 3).map((item) => {
-            const { title, href, dropdownItems } = item;
-            const isActive = pathname === href;
-            const hasDropdown = dropdownItems?.length > 0;
-            return (
-              <Box
-                key={title}
-                pos="relative"
-                onMouseEnter={hasDropdown ? () => setOpenDropdown(title) : undefined}
-                onMouseLeave={hasDropdown ? closeDropdown : undefined}
-              >
-                <Link href={href} onClick={hasDropdown ? closeDropdown : undefined}>
-                  <Box
-                    px="18px"
-                    py="10px"
-                    borderBottom="1px solid"
-                    borderColor={isActive ? 'main.1' : 'transparent'}
-                    data-group
-                  >
-                    <Text
-                      fontWeight={700}
-                      fontSize={16}
-                      color={isActive ? 'main.1' : undefined}
-                      _groupHover={{ color: 'main.1' }}
-                      transitionDuration="250ms"
-                      whiteSpace="nowrap"
-                    >
-                      {title}
-                    </Text>
-                  </Box>
-                </Link>
-
-                {/* Dropdown cấp 1: danh mục cha */}
-                {hasDropdown && openDropdown === title && (
-                  <Box
-                    pos="absolute"
-                    top="100%"
-                    left={0}
-                    bg="white"
-                    border="1px solid #e2e8f0"
-                    borderRadius="8px"
-                    boxShadow="0 10px 25px rgba(0,0,0,0.15)"
-                    py={2}
-                    minW="280px"
-                    zIndex={1001}
-                  >
-                    {dropdownItems.map((category) => {
-                      const hasSub = category.children.length > 0;
-                      return (
-                        <Box
-                          key={category.id}
-                          pos="relative"
-                          onMouseEnter={() => setOpenSubmenu(hasSub ? category.id : null)}
-                          onMouseLeave={() => setOpenSubmenu(null)}
-                        >
-                          <Link href={category.href} onClick={closeDropdown}>
-                            <Flex
-                              align="center"
-                              justify="space-between"
-                              px={4}
-                              py={3}
-                              color="gray.700"
-                              _hover={{ bg: 'gray.200', color: 'black' }}
-                              transition="all 0.2s ease"
-                            >
-                              <Text as="span" fontSize={16}>
-                                {category.name}
-                              </Text>
-                              {hasSub && (
-                                <Text as="span" ml={2} fontSize={14} color="gray.500">
-                                  ›
-                                </Text>
-                              )}
-                            </Flex>
-                          </Link>
-
-                          {/* Flyout cấp 2: danh mục con */}
-                          {hasSub && openSubmenu === category.id && (
-                            <Box
-                              pos="absolute"
-                              top={0}
-                              left="100%"
-                              bg="white"
-                              border="1px solid #e2e8f0"
-                              borderRadius="8px"
-                              boxShadow="0 10px 25px rgba(0,0,0,0.15)"
-                              py={2}
-                              minW="260px"
-                              maxH="400px"
-                              overflowY="auto"
-                              zIndex={1002}
-                            >
-                              {category.children.map((child) => (
-                                <Link key={child.id} href={child.href} onClick={closeDropdown}>
-                                  <Box
-                                    px={4}
-                                    py={3}
-                                    fontSize={16}
-                                    color="gray.700"
-                                    _hover={{ bg: 'gray.200', color: 'black' }}
-                                    transition="all 0.2s ease"
-                                  >
-                                    {child.name}
-                                  </Box>
-                                </Link>
-                              ))}
-                            </Box>
-                          )}
-                        </Box>
-                      );
-                    })}
-                  </Box>
-                )}
-              </Box>
-            );
-          })}
+          {MENU_LIST.slice(0, 3).map(renderDesktopMenuItem)}
         </Flex>
 
         {/* Logo — center */}
@@ -214,32 +221,7 @@ const Header = () => {
 
         {/* Right menu */}
         <Flex flex={1} justify="flex-start" gap="8px" pl="32px">
-          {MENU_LIST.slice(4).map((item) => {
-            const { title, href } = item;
-            const isActive = pathname === href;
-            return (
-              <Link href={href} key={title}>
-                <Box
-                  px="18px"
-                  py="10px"
-                  borderBottom="1px solid"
-                  borderColor={isActive ? 'main.1' : 'transparent'}
-                  data-group
-                >
-                  <Text
-                    fontWeight={700}
-                    fontSize={16}
-                    color={isActive ? 'main.1' : undefined}
-                    _groupHover={{ color: 'main.1' }}
-                    transitionDuration="250ms"
-                    whiteSpace="nowrap"
-                  >
-                    {title}
-                  </Text>
-                </Box>
-              </Link>
-            );
-          })}
+          {MENU_LIST.slice(4).map(renderDesktopMenuItem)}
         </Flex>
       </Flex>
 

@@ -6,7 +6,7 @@ import Pagination from '@/components/pagination';
 import TitleSpecial from '@/components/title-special';
 import { useQueryNewsByType } from '@/services/news.service';
 import { IMG_ALT, PX_ALL } from '@/utils/const';
-import { convertSlugURL } from '@/utils/helper-server';
+import { buildArticlePath } from '@/utils/helper-server';
 import { useParamsURL } from '@/utils/hooks';
 import { AspectRatio, Box, Button, Flex, Grid, GridItem, Image, Input, Text } from '@chakra-ui/react';
 import dayjs from 'dayjs';
@@ -16,9 +16,11 @@ import { Suspense, useEffect, useState } from 'react';
 // ═══════════════════════════════════════════
 // Article Card
 // ═══════════════════════════════════════════
-const ArticleCard = ({ item, basePath }) => {
+// Export để trang tổng công thức (section theo danh mục) dùng lại đúng thẻ này.
+export const ArticleCard = ({ item, basePath }) => {
   const { title, imagesUrl, createdDate, description } = item || {};
-  const slug = convertSlugURL(title);
+  // Công thức có danh mục -> /cong-thuc-pha-che/<danh-mục>/<bài>; loại bài khác không có newsCategory nên giữ như cũ.
+  const href = buildArticlePath(basePath, item);
   const image = imagesUrl?.[0]?.replace('http://', 'https://') || '/images/news-default.png';
 
   return (
@@ -32,7 +34,7 @@ const ArticleCard = ({ item, basePath }) => {
       transition="all 0.3s"
       _hover={{ transform: 'translateY(-4px)', boxShadow: '0px 8px 32px 0px #0000001A' }}
     >
-      <Link href={`${basePath}/${slug}`}>
+      <Link href={href}>
         <AspectRatio ratio={16 / 9} w="full">
           <Image
             src={image}
@@ -47,7 +49,7 @@ const ArticleCard = ({ item, basePath }) => {
 
       <Flex direction="column" p="16px" flex={1} justify="space-between" gap="12px">
         <Box>
-          <Link href={`${basePath}/${slug}`}>
+          <Link href={href}>
             <Text
               fontWeight={700}
               fontSize={16}
@@ -75,7 +77,7 @@ const ArticleCard = ({ item, basePath }) => {
             </Text>
           </Flex>
 
-          <Link href={`${basePath}/${slug}`}>
+          <Link href={href}>
             <Button
               size="sm"
               bgColor="transparent"
@@ -101,8 +103,8 @@ const ArticleCard = ({ item, basePath }) => {
 // ═══════════════════════════════════════════
 // Main Template
 // ═══════════════════════════════════════════
-const ArticleListTemplate = ({ type, title, basePath, pageSize = 12 }) => {
-  const { data: dataQuery, isLoading } = useQueryNewsByType(type, pageSize);
+const ArticleListTemplate = ({ type, title, basePath, pageSize = 12, categoryId }) => {
+  const { data: dataQuery, isLoading } = useQueryNewsByType(type, pageSize, categoryId);
   const { content = [], totalPages, pageable } = dataQuery || {};
   const { pageNumber = 0 } = pageable || {};
   const [paramsURL, setParamsURL] = useParamsURL();

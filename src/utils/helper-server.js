@@ -22,6 +22,14 @@ export const convertSlugURL = (text) => {
   return slug;
 };
 
+// URL bài viết: có danh mục (API client trả newsCategory khi danh mục đang hiện) -> {basePath}/{slug-danh-mục}/{slug-bài},
+// không có (bài chưa gán danh mục, hoặc loại bài không dùng danh mục) -> {basePath}/{slug-bài} như cũ.
+// Trang server truyền `slug` = slug trên URL (đã được backend khớp) để không lệch với cách tạo slug phía client.
+export const buildArticlePath = (basePath, article, slug = convertSlugURL(article?.title)) => {
+  const categorySlug = article?.newsCategory?.slug;
+  return categorySlug ? `${basePath}/${categorySlug}/${slug}` : `${basePath}/${slug}`;
+};
+
 export const formatCurrency = (price = 0) =>
   new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(Number(price));
 

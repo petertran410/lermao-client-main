@@ -6,7 +6,7 @@ import TableOfContents from '@/components/toc';
 import { useQueryFindIdBySlug, useQueryNewsDetail, useQueryRelatedNews } from '@/services/news.service';
 import { API } from '@/utils/API';
 import { IMG_ALT, PX_ALL } from '@/utils/const';
-import { convertSlugURL } from '@/utils/helper-server';
+import { buildArticlePath } from '@/utils/helper-server';
 import { injectHeadingIds } from '@/utils/html-heading';
 import { AspectRatio, Box, Flex, Image, Spinner, Text } from '@chakra-ui/react';
 import dayjs from 'dayjs';
@@ -69,7 +69,7 @@ const LatestArticlesSidebar = ({ type, currentId, basePath }) => {
       </Text>
       <Flex direction="column" gap="20px">
         {articles.map((article) => (
-          <Link href={`${basePath}/${convertSlugURL(article.title)}`} key={article.id}>
+          <Link href={buildArticlePath(basePath, article)} key={article.id}>
             <Flex gap="12px" align="flex-start" data-group>
               <Image
                 src={article.imagesUrl?.[0]?.replace('http://', 'https://') || '/images/news-default.png'}
@@ -147,11 +147,13 @@ const ArticleDetailClient = ({ slug, type, basePath, breadcrumbTitle, backLabel 
     );
   }
 
-  const { title, createdDate, imagesUrl, view, description, embedUrl, viewCount } = newsDetail;
+  const { title, createdDate, imagesUrl, view, description, embedUrl, viewCount, newsCategory } = newsDetail;
 
+  // Bài có danh mục (chỉ công thức lermao) -> thêm cấp danh mục: Trang chủ > Công thức > <Danh mục> > <Bài>.
   const breadcrumbData = [
     { title: 'Trang chủ', href: '/' },
     { title: breadcrumbTitle, href: basePath },
+    ...(newsCategory?.slug ? [{ title: newsCategory.name, href: `${basePath}/${newsCategory.slug}` }] : []),
     { title, href: '#', isActive: true }
   ];
 

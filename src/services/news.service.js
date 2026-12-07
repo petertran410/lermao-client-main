@@ -5,12 +5,13 @@ import { useSearchParams } from 'next/navigation';
 
 /**
  * Hook lấy danh sách news theo type (dùng client endpoint, tự filter site_code + is_visible)
+ * categoryId (tuỳ chọn): lọc theo danh mục công thức. Không truyền thì API.request bỏ param undefined.
  */
-export const useQueryNewsByType = (type, pageSize = 12) => {
+export const useQueryNewsByType = (type, pageSize = 12, categoryId) => {
   const searchParams = useSearchParams();
   const pageNumber = searchParams.get('page') || 1;
   const keyword = searchParams.get('keyword');
-  const queryKey = ['GET_NEWS_BY_TYPE', type, pageNumber, keyword, pageSize];
+  const queryKey = ['GET_NEWS_BY_TYPE', type, pageNumber, keyword, pageSize, categoryId];
 
   return useQuery({
     queryKey,
@@ -21,7 +22,8 @@ export const useQueryNewsByType = (type, pageSize = 12) => {
           pageNumber: pageNumber - 1,
           pageSize,
           title: keyword || undefined,
-          type
+          type,
+          categoryId: categoryId || undefined
         }
       }),
     enabled: !!type
