@@ -56,8 +56,8 @@ const Header = () => {
       href: '/'
     },
     {
-      title: 'Công Thức',
-      href: '/cong-thuc-pha-che',
+      title: 'Cẩm Nang Pha Chế',
+      href: '/cam-nang-pha-che',
       dropdownItems: recipeCategories
     },
     {

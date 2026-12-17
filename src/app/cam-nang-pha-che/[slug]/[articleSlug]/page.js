@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   }
 }
 
-// /cong-thuc-pha-che/<danh-mục>/<bài>. Danh mục trên URL phải đúng danh mục hiện tại của bài:
+// /cam-nang-pha-che/<danh-mục>/<bài>. Danh mục trên URL phải đúng danh mục hiện tại của bài:
 // bài đổi / bỏ danh mục, danh mục đổi slug hoặc bị ẩn -> 308 về URL chuẩn; không có bài -> 404.
 // API lỗi -> throw (trang lỗi), không trả 404 nhầm.
 const RecipeArticleInCategoryPage = async ({ params }) => {
@@ -38,8 +38,8 @@ const RecipeArticleInCategoryPage = async ({ params }) => {
       slug={articleSlug}
       type={NEWS_TYPE}
       basePath={BASE_PATH}
-      breadcrumbTitle="Công thức"
-      backLabel="Quay lại công thức"
+      breadcrumbTitle="Cẩm Nang Pha Chế"
+      backLabel="Quay lại Cẩm Nang Pha Chế"
     />
   );
 };

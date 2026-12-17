@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 
 const RECIPE_NEWS_TYPE = 'CONG_THUC_PHA_CHE';
 // Cùng prefix với bài viết: trang [slug] tìm danh mục trước rồi mới tới bài viết.
-const RECIPE_CATEGORY_BASE_PATH = '/cong-thuc-pha-che';
+const RECIPE_CATEGORY_BASE_PATH = '/cam-nang-pha-che';
 
 // Dựng item cho dropdown "Công Thức" (1 cấp). API trả mảng trần đã lọc active + sắp xếp sẵn,
 // nhưng vẫn chấp nhận wrapper { data } như /api/category/client/list.

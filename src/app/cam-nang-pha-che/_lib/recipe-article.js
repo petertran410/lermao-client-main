@@ -1,12 +1,12 @@
-// Dùng chung cho trang bài viết công thức: URL phẳng /cong-thuc-pha-che/[slug] và URL lồng /cong-thuc-pha-che/[slug]/[articleSlug].
+// Dùng chung cho trang bài viết công thức: URL phẳng /cam-nang-pha-che/[slug] và URL lồng /cam-nang-pha-che/[slug]/[articleSlug].
 // Folder bắt đầu bằng "_" nên Next không coi là route.
 import { cache } from 'react';
 import { META_DESCRIPTION, META_URL } from '@/utils/helper-server';
 import { serverFetch } from '@/utils/server-fetch';
 
 export const NEWS_TYPE = 'CONG_THUC_PHA_CHE';
-export const BASE_PATH = '/cong-thuc-pha-che';
-export const ARTICLE_FALLBACK_METADATA = { title: 'Công thức | Gấu Lermao', description: META_DESCRIPTION };
+export const BASE_PATH = '/cam-nang-pha-che';
+export const ARTICLE_FALLBACK_METADATA = { title: 'Cẩm Nang Pha Chế | Gấu Lermao', description: META_DESCRIPTION };
 
 // cache(): generateMetadata và page dùng chung 1 lần gọi trong cùng request (fetch no-store không tự dedupe).
 // Không có bài -> null. Lỗi khác throw để từng trang tự quyết, không trả 404 nhầm khi API chập chờn.

@@ -11,7 +11,7 @@ const VALID_ROUTES = [
   '/',
   '/gioi-thieu',
   '/nguyen-lieu-pha-che',
-  '/cong-thuc-pha-che',
+  '/cam-nang-pha-che',
   '/workshop-pha-che',
   '/tin-tuc',
   '/lien-he',
@@ -22,7 +22,7 @@ const VALID_ROUTES = [
 
 const VALID_PREFIXES = [
   '/nguyen-lieu-pha-che/',
-  '/cong-thuc-pha-che/',
+  '/cam-nang-pha-che/',
   '/workshop-pha-che/',
   '/tin-tuc/',
   '/lien-he/',

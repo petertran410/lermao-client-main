@@ -3,7 +3,7 @@ import { buildArticlePath } from '@/utils/helper-server';
 import { serverFetch } from '@/utils/server-fetch';
 
 const RECIPE_TYPE = 'CONG_THUC_PHA_CHE';
-const RECIPE_PATH = '/cong-thuc-pha-che';
+const RECIPE_PATH = '/cam-nang-pha-che';
 // Loại bài viết có trang chi tiết trên lermao: type (news.type) -> basePath của trang [slug] tương ứng.
 const ARTICLE_SECTIONS = [
   { type: RECIPE_TYPE, path: RECIPE_PATH },
@@ -46,7 +46,7 @@ const getRecipeCategoryUrls = async (domain) => {
 const fetchNewsPage = (type, pageNumber) =>
   safeFetchJSON(`/api/news/client/get-all?type=${type}&pageSize=${PAGE_SIZE}&pageNumber=${pageNumber}`);
 
-// Bài đang hiện của 1 loại, URL giống hệt link trên trang (buildArticlePath): công thức có danh mục -> /cong-thuc-pha-che/<danh-mục>/<bài>,
+// Bài đang hiện của 1 loại, URL giống hệt link trên trang (buildArticlePath): công thức có danh mục -> /cam-nang-pha-che/<danh-mục>/<bài>,
 // còn lại -> {path}/<bài>. Trang 0 cho biết totalPages, các trang còn lại tải song song.
 const getArticleUrls = async (domain, { type, path }) => {
   const first = await fetchNewsPage(type, 0);
@@ -127,7 +127,7 @@ export default async function sitemap() {
       priority: 0.7
     },
     {
-      url: `${domain}/cong-thuc-pha-che`,
+      url: `${domain}/cam-nang-pha-che`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6

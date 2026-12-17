@@ -1,4 +1,4 @@
-// Trang tổng /cong-thuc-pha-che: mỗi danh mục 1 section (vài bài mới nhất + "Xem tất cả" -> trang danh mục),
+// Trang tổng /cam-nang-pha-che: mỗi danh mục 1 section (vài bài mới nhất + "Xem tất cả" -> trang danh mục),
 // cuối trang là "Công thức khác" cho bài chưa có danh mục. Dữ liệu do page.js lấy sẵn ở server.
 'use client';
 
@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
-const BASE_PATH = '/cong-thuc-pha-che';
+const BASE_PATH = '/cam-nang-pha-che';
 // Danh sách đầy đủ (tìm kiếm + phân trang) của trang tổng: page.js nhận ?view=all.
 const ALL_RECIPES_HREF = `${BASE_PATH}?view=all`;
 

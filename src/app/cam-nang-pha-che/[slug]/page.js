@@ -12,7 +12,7 @@ import {
   getArticle
 } from '../_lib/recipe-article';
 
-// /cong-thuc-pha-che/[slug] dùng chung cho danh mục và bài viết: tìm danh mục trước, không có thì là bài viết.
+// /cam-nang-pha-che/[slug] dùng chung cho danh mục và bài viết: tìm danh mục trước, không có thì là bài viết.
 // Backend chặn slug danh mục trùng slug bài viết (cả 2 chiều) nên không có URL nào bị hiểu nhầm.
 // cache(): generateMetadata và page dùng chung 1 lần gọi trong cùng request (fetch no-store không tự dedupe).
 // Mọi lỗi (404, API lỗi) -> null để rơi về trang bài viết như trước, không làm hỏng URL bài viết đang có.
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }) {
     return getMetadata({
       title: meta_title || `${name} | Gấu Lermao`,
       description: meta_description || description || undefined,
-      path: `/cong-thuc-pha-che/${slug}`
+      path: `/cam-nang-pha-che/${slug}`
     });
   }
 
@@ -59,14 +59,14 @@ const CongThucDetailPage = async ({ params }) => {
       <ArticleListTemplate
         type={NEWS_TYPE}
         title={category.name}
-        basePath="/cong-thuc-pha-che"
+        basePath="/cam-nang-pha-che"
         categoryId={category.id}
         pageSize={12}
       />
     );
   }
 
-  // Bài thuộc danh mục có URL chuẩn /cong-thuc-pha-che/<danh-mục>/<bài>: URL phẳng cũ 308 sang đó (giữ link/SEO đã có).
+  // Bài thuộc danh mục có URL chuẩn /cam-nang-pha-che/<danh-mục>/<bài>: URL phẳng cũ 308 sang đó (giữ link/SEO đã có).
   // API lỗi -> hiển thị như cũ (client tự tải). permanentRedirect phải nằm ngoài try/catch vì nó throw để điều hướng.
   const article = await getArticle(slug).catch(() => null);
   if (article?.newsCategory?.slug) permanentRedirect(buildArticlePath(BASE_PATH, article, slug));
@@ -75,9 +75,9 @@ const CongThucDetailPage = async ({ params }) => {
     <ArticleDetailClient
       slug={slug}
       type={NEWS_TYPE}
-      basePath="/cong-thuc-pha-che"
-      breadcrumbTitle="Công thức"
-      backLabel="Quay lại công thức"
+      basePath="/cam-nang-pha-che"
+      breadcrumbTitle="Cẩm Nang Pha Chế"
+      backLabel="Quay lại Cẩm Nang Pha Chế"
     />
   );
 };

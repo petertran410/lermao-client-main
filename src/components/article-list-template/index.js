@@ -19,7 +19,7 @@ import { Suspense, useEffect, useState } from 'react';
 // Export để trang tổng công thức (section theo danh mục) dùng lại đúng thẻ này.
 export const ArticleCard = ({ item, basePath }) => {
   const { title, imagesUrl, createdDate, description } = item || {};
-  // Công thức có danh mục -> /cong-thuc-pha-che/<danh-mục>/<bài>; loại bài khác không có newsCategory nên giữ như cũ.
+  // Công thức có danh mục -> /cam-nang-pha-che/<danh-mục>/<bài>; loại bài khác không có newsCategory nên giữ như cũ.
   const href = buildArticlePath(basePath, item);
   const image = imagesUrl?.[0]?.replace('http://', 'https://') || '/images/news-default.png';
 

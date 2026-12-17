@@ -7,10 +7,10 @@ const NEWS_TYPE = 'CONG_THUC_PHA_CHE';
 const SECTION_LIMIT = 3;
 
 export const metadata = getMetadata({
-  title: 'Công thức pha chế | Gấu Lermao',
+  title: 'Cẩm Nang Pha Chế: Kiến Thức & Công Thức Cho Quán',
   description:
-    'Tổng hợp công thức pha chế đồ uống: trà sữa, café, trà trái cây, đá xay dễ làm – dễ bán. Phù hợp cho người mới, quán nhỏ và chủ F&B.',
-  path: '/cong-thuc-pha-che'
+    'Cẩm nang pha chế tổng hợp công thức trà trái cây, trà sữa, cách ủ trà và kiến thức nguyên liệu chuyên sâu, giúp chủ quán tối ưu menu và vận hành hiệu quả.',
+  path: '/cam-nang-pha-che'
 });
 
 // { sections: [{ id, name, slug, articles }], uncategorized: [...] }. Lỗi / backend chưa có endpoint -> null.
@@ -34,7 +34,7 @@ const CongThucPage = async ({ searchParams }) => {
   if (sections.length) {
     return (
       <RecipeCategorySections
-        title="Công thức pha chế"
+        title="Cẩm Nang Pha Chế"
         sections={sections}
         uncategorized={Array.isArray(data.uncategorized) ? data.uncategorized : []}
       />
@@ -44,8 +44,8 @@ const CongThucPage = async ({ searchParams }) => {
   return (
     <ArticleListTemplate
       type="CONG_THUC_PHA_CHE"
-      title="Công thức pha chế"
-      basePath="/cong-thuc-pha-che"
+      title="Cẩm Nang Pha Chế"
+      basePath="/cam-nang-pha-che"
       pageSize={12}
     />
   );

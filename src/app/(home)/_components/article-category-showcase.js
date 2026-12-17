@@ -10,8 +10,8 @@ import { useState } from 'react';
 const ARTICLE_CATEGORIES = [
   {
     id: 'cong-thuc',
-    name: 'Công Thức Pha Chế',
-    href: '/cong-thuc-pha-che',
+    name: 'Cẩm Nang Pha Chế',
+    href: '/cam-nang-pha-che',
     // TODO: Thay description và image theo ý muốn
     description:
       'Tổng hợp Công thức pha chế: trà sữa, café, trà trái cây, đá xay dễ làm – dễ bán. Phù hợp cho người mới, quán nhỏ và chủ F&B cần sáng tạo thực đơn. Cập nhật kiến thức cần thiết trong lĩnh vực.',
