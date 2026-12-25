@@ -1,6 +1,7 @@
 import { API } from '@/utils/API';
 import { META_DESCRIPTION, META_URL } from '@/utils/helper-server';
 import { pickProductCard, pickProductDetail } from '@/utils/product-fields';
+import { ROOT_CATEGORY_NAME, getRootCategoryName } from '@/utils/root-category';
 import { serverFetchJSON } from '@/utils/server-fetch';
 import { redirect } from 'next/navigation';
 import ProductDetailClient from './_components/product-detail-client';
@@ -77,8 +78,14 @@ const ProductDetail = async ({ params }) => {
     relatedProducts = [];
   }
 
+  // Tên danh mục gốc cho breadcrumb. Lỗi API -> tên mặc định.
+  const rootCategoryName = await serverFetchJSON('/api/category/client/list')
+    .then((res) => getRootCategoryName(res?.root))
+    .catch(() => ROOT_CATEGORY_NAME);
+
   return (
     <ProductDetailClient
+      rootCategoryName={rootCategoryName}
       productDetail={pickProductDetail(productDetail)}
       relatedProducts={relatedProducts.map(pickProductCard)}
     />

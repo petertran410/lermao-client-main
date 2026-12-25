@@ -25,6 +25,7 @@ import Link from 'next/link';
 import { FiChevronRight, FiHome, FiStar, FiPackage, FiBookOpen, FiArrowLeft } from 'react-icons/fi';
 import { IMG_ALT, PX_ALL } from '../../../../../utils/const';
 import { formatCurrency } from '../../../../../utils/helper-server';
+import { ROOT_CATEGORY_NAME } from '../../../../../utils/root-category';
 import Carousel from '../../../../../components/carousel';
 import ProductItem from '../../../../../components/product-item';
 
@@ -217,7 +218,7 @@ const ImageGallery = ({ images, title }) => {
 // ═══════════════════════════════════════════
 // Main Component
 // ═══════════════════════════════════════════
-const ProductDetailClient = ({ productDetail, relatedProducts = [] }) => {
+const ProductDetailClient = ({ productDetail, relatedProducts = [], rootCategoryName = ROOT_CATEGORY_NAME }) => {
   const productImages = resolveImages(productDetail);
 
   const {
@@ -246,7 +247,7 @@ const ProductDetailClient = ({ productDetail, relatedProducts = [] }) => {
 
   const breadcrumbData = [
     { title: 'Trang Chủ', href: '/' },
-    { title: 'Nguyên Liệu Pha Chế', href: '/nguyen-lieu-pha-che' },
+    { title: rootCategoryName, href: '/nguyen-lieu-pha-che' },
     ...categoryCrumbs,
     { title, href: '#', isActive: true }
   ];

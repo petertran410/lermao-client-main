@@ -2,7 +2,8 @@
 'use client';
 
 import ScrollableTabs from '@/components/scrollable-tabs';
-import { IMG_ALT, PX_ALL } from '@/utils/const';
+import { useQueryRecipeMenuCategories } from '@/services/news-category.service';
+import { IMG_ALT, PX_ALL, RECIPE_ROOT_NAME } from '@/utils/const';
 import { Box, Flex, Image, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -10,7 +11,7 @@ import { useState } from 'react';
 const ARTICLE_CATEGORIES = [
   {
     id: 'cong-thuc',
-    name: 'Cẩm Nang Pha Chế',
+    name: RECIPE_ROOT_NAME,
     href: '/cam-nang-pha-che',
     // TODO: Thay description và image theo ý muốn
     description:
@@ -39,7 +40,12 @@ const ARTICLE_CATEGORIES = [
 
 const ArticleCategoryShowcase = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = ARTICLE_CATEGORIES[activeIndex];
+  // Cùng query với header (dùng chung cache), chỉ lấy tên trang tổng đã sửa trong CMS.
+  const { data: recipeMenu } = useQueryRecipeMenuCategories();
+  const categories = ARTICLE_CATEGORIES.map((item) =>
+    item.id === 'cong-thuc' && recipeMenu?.title ? { ...item, name: recipeMenu.title } : item
+  );
+  const active = categories[activeIndex];
 
   return (
     <Box px={PX_ALL}>
@@ -62,7 +68,7 @@ const ArticleCategoryShowcase = () => {
       </Flex>
 
       {/* ── Tab Options ── */}
-      <ScrollableTabs items={ARTICLE_CATEGORIES} activeIndex={activeIndex} onSelect={setActiveIndex} />
+      <ScrollableTabs items={categories} activeIndex={activeIndex} onSelect={setActiveIndex} />
 
       {/* ── Content Container ── */}
       <Box

@@ -34,6 +34,8 @@ export async function generateMetadata({ params }) {
 const CategoryProductsPage = async ({ params }) => {
   const { categorySlug } = params;
   const targetSlug = categorySlug?.[categorySlug.length - 1];
+  let category = null;
+  let rootCategory = null;
 
   if (targetSlug) {
     try {
@@ -44,6 +46,9 @@ const CategoryProductsPage = async ({ params }) => {
       if (!found) {
         redirect('/nguyen-lieu-pha-che');
       }
+
+      category = found;
+      rootCategory = data?.root || null;
     } catch (e) {
       redirect('/nguyen-lieu-pha-che');
     }
@@ -51,7 +56,7 @@ const CategoryProductsPage = async ({ params }) => {
 
   return (
     <Suspense>
-      <ProductPageWrapper categorySlug={categorySlug} />
+      <ProductPageWrapper categorySlug={categorySlug} category={category} rootCategory={rootCategory} />
     </Suspense>
   );
 };

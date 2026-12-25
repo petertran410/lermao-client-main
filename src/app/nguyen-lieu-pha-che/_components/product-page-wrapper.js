@@ -23,7 +23,9 @@ import {
 import { SearchIcon } from '@chakra-ui/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PX_ALL } from '../../../utils/const';
+import { getRootCategoryName } from '../../../utils/root-category';
 import Breadcrumb from '../../../components/breadcrumb';
+import CategoryHtml from '../../../components/category-html';
 import ProductItem from '../../../components/product-item';
 import ProductPagination from './product-pagination';
 import CategorySidebar from './category-sidebar';
@@ -41,8 +43,6 @@ const t = (key) => {
   const map = {
     'product.title': 'Nguyên Liệu Pha Chế LerMao',
     'product.breadcrumb.title.home': 'Trang Chủ',
-    'product.breadcrumb.title.product': 'Nguyên Liệu Pha Chế',
-    'product.all.product': 'Nguyên Liệu Pha Chế',
     'product.sorting.name': 'Tên A-Z',
     'product.sorting.price.low': 'Giá thấp → cao',
     'product.sorting.price.high': 'Giá cao → thấp',
@@ -55,7 +55,9 @@ const t = (key) => {
   return map[key] || key;
 };
 
-const ProductPageWrapper = ({ categorySlug = [] }) => {
+// category: danh mục của trang hiện tại, rootCategory: danh mục gốc. Lấy sẵn ở server để nội dung có trong HTML (SEO).
+const ProductPageWrapper = ({ categorySlug = [], category = null, rootCategory = null }) => {
+  const rootName = getRootCategoryName(rootCategory);
   const router = useRouter();
   const searchInputRef = useRef(null);
 
@@ -243,7 +245,7 @@ const ProductPageWrapper = ({ categorySlug = [] }) => {
   };
 
   const getCategoryDisplayName = () => {
-    if (selectedCategory === 'all') return t('product.title');
+    if (selectedCategory === 'all') return rootCategory?.name || t('product.title');
 
     if (subCategoryId && categoryHierarchy) {
       const findName = (children, targetId) => {
@@ -268,7 +270,7 @@ const ProductPageWrapper = ({ categorySlug = [] }) => {
   const getBreadcrumbData = () => {
     const base = [
       { title: t('product.breadcrumb.title.home'), href: '/' },
-      { title: t('product.breadcrumb.title.product'), href: '/nguyen-lieu-pha-che' }
+      { title: rootName, href: '/nguyen-lieu-pha-che' }
     ];
 
     if (!categorySlug || categorySlug.length === 0) return base;
@@ -298,6 +300,8 @@ const ProductPageWrapper = ({ categorySlug = [] }) => {
           {getCategoryDisplayName()}
         </Heading>
 
+        <CategoryHtml html={category?.top_text} mt="8px" p="16px" />
+
         {/* Tabs danh mục cấp cao */}
         <Flex gap={3} flexWrap="wrap">
           <Button
@@ -309,7 +313,7 @@ const ProductPageWrapper = ({ categorySlug = [] }) => {
             _hover={{ bg: 'main.1', color: 'white' }}
             onClick={() => handleTopCategoryClick('all')}
           >
-            {t('product.all.product')}
+            {rootName}
           </Button>
           {topCategories.map((cat) => {
             const isActive = selectedCategory === cat.id.toString();
@@ -469,6 +473,8 @@ const ProductPageWrapper = ({ categorySlug = [] }) => {
               </VStack>
             </Center>
           )}
+
+          <CategoryHtml html={category?.bottom_content} mt="40px" p="20px" />
         </Box>
       </Flex>
     </Container>
