@@ -1,6 +1,7 @@
 'use client';
 
-import { IMG_ALT, PX_ALL } from '@/utils/const';
+import { IMG_ALT, PX_ALL, RECIPE_ROOT_NAME } from '@/utils/const';
+import { ROOT_CATEGORY_NAME } from '@/utils/root-category';
 import {
   Box,
   Divider,
@@ -29,8 +30,8 @@ const Header = () => {
   // Title mục cấp 1 đang mở dropdown và id danh mục đang mở flyout cấp 2.
   const [openDropdown, setOpenDropdown] = useState(null);
   const [openSubmenu, setOpenSubmenu] = useState(null);
-  const { data: menuCategories = [] } = useQueryMenuCategories();
-  const { data: recipeCategories = [] } = useQueryRecipeMenuCategories();
+  const { data: productMenu } = useQueryMenuCategories();
+  const { data: recipeMenu } = useQueryRecipeMenuCategories();
 
   const closeDropdown = () => {
     setOpenDropdown(null);
@@ -47,18 +48,18 @@ const Header = () => {
       href: '/gioi-thieu'
     },
     {
-      title: 'Nguyên Liệu Pha Chế',
+      title: productMenu?.title || ROOT_CATEGORY_NAME,
       href: '/nguyen-lieu-pha-che',
-      dropdownItems: menuCategories
+      dropdownItems: productMenu?.items
     },
     {
       title: 'Logo',
       href: '/'
     },
     {
-      title: 'Cẩm Nang Pha Chế',
+      title: recipeMenu?.title || RECIPE_ROOT_NAME,
       href: '/cam-nang-pha-che',
-      dropdownItems: recipeCategories
+      dropdownItems: recipeMenu?.items
     },
     {
       title: 'Workshop Pha Chế',

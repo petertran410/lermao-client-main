@@ -2,6 +2,7 @@
 'use client';
 
 import { LoadingScreen } from '@/components/effect-screen';
+import CategoryHtml from '@/components/category-html';
 import Pagination from '@/components/pagination';
 import TitleSpecial from '@/components/title-special';
 import { useQueryNewsByType } from '@/services/news.service';
@@ -103,7 +104,7 @@ export const ArticleCard = ({ item, basePath }) => {
 // ═══════════════════════════════════════════
 // Main Template
 // ═══════════════════════════════════════════
-const ArticleListTemplate = ({ type, title, basePath, pageSize = 12, categoryId }) => {
+const ArticleListTemplate = ({ type, title, basePath, pageSize = 12, categoryId, topText, bottomContent }) => {
   const { data: dataQuery, isLoading } = useQueryNewsByType(type, pageSize, categoryId);
   const { content = [], totalPages, pageable } = dataQuery || {};
   const { pageNumber = 0 } = pageable || {};
@@ -124,6 +125,8 @@ const ArticleListTemplate = ({ type, title, basePath, pageSize = 12, categoryId 
       <TitleSpecial fontSize={{ xs: 28, lg: 30, '2xl': 32 }} textAlign="center">
         {title}
       </TitleSpecial>
+
+      <CategoryHtml html={topText} mt="24px" p="16px" />
 
       {/* Search bar */}
       <Flex align="center" mt="32px" gap="8px" maxW="600px" mx="auto" w="full">
@@ -206,6 +209,8 @@ const ArticleListTemplate = ({ type, title, basePath, pageSize = 12, categoryId 
           </Text>
         </Flex>
       )}
+
+      <CategoryHtml html={bottomContent} mt="40px" p="20px" />
     </Flex>
   );
 };

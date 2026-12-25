@@ -6,7 +6,8 @@ import {
   BASE_PATH,
   NEWS_TYPE,
   buildArticleMetadata,
-  getArticle
+  getArticle,
+  getRecipeRootName
 } from '../../_lib/recipe-article';
 
 export async function generateMetadata({ params }) {
@@ -33,13 +34,15 @@ const RecipeArticleInCategoryPage = async ({ params }) => {
   const canonicalPath = buildArticlePath(BASE_PATH, article, articleSlug);
   if (canonicalPath !== `${BASE_PATH}/${slug}/${articleSlug}`) permanentRedirect(canonicalPath);
 
+  const rootName = await getRecipeRootName();
+
   return (
     <ArticleDetailClient
       slug={articleSlug}
       type={NEWS_TYPE}
       basePath={BASE_PATH}
-      breadcrumbTitle="Cẩm Nang Pha Chế"
-      backLabel="Quay lại Cẩm Nang Pha Chế"
+      breadcrumbTitle={rootName}
+      backLabel={`Quay lại ${rootName}`}
     />
   );
 };

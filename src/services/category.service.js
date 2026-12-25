@@ -1,6 +1,7 @@
 import { API } from '../utils/API';
 import { useGetParamsURL } from '../utils/hooks';
 import { useQuery } from '@tanstack/react-query';
+import { getRootCategoryName } from '../utils/root-category';
 
 export const useQueryAllCategories = () => {
   const queryKey = ['GET_ALL_CATEGORIES_FOR_SLUG_RESOLUTION'];
@@ -231,13 +232,13 @@ export const buildMenuCategories = (categories) => {
   });
 };
 
-// Menu "Nguyên Liệu Pha Chế" trên header. API đã lọc theo site lermao và is_active=true.
+// Menu "Nguyên Liệu Pha Chế" trên header: { title, items }. API đã lọc theo site lermao và is_active=true.
 export const useQueryMenuCategories = () =>
   useQuery({
     queryKey: ['GET_MENU_CATEGORIES_CLIENT'],
     queryFn: async () => {
       const response = await API.request({ url: '/api/category/client/list' });
-      return buildMenuCategories(response?.data);
+      return { title: getRootCategoryName(response?.root), items: buildMenuCategories(response?.data) };
     },
     staleTime: 10 * 60 * 1000
   });

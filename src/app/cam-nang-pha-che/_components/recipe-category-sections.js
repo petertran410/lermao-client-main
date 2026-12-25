@@ -3,6 +3,7 @@
 'use client';
 
 import { ArticleCard } from '@/components/article-list-template';
+import CategoryHtml from '@/components/category-html';
 import TitleSpecial from '@/components/title-special';
 import { IMG_ALT, PX_ALL } from '@/utils/const';
 import { Box, Button, Flex, Grid, GridItem, Image, Input, Text } from '@chakra-ui/react';
@@ -109,11 +110,13 @@ const RecipeSection = ({ title, href, articles }) => (
   </Box>
 );
 
-const RecipeCategorySections = ({ title, sections = [], uncategorized = [] }) => (
+const RecipeCategorySections = ({ title, topText, bottomContent, sections = [], uncategorized = [] }) => (
   <Flex direction="column" px={PX_ALL} pt="40px" pb="60px" zIndex={10} pos="relative">
     <TitleSpecial fontSize={{ xs: 28, lg: 30, '2xl': 32 }} textAlign="center">
       {title}
     </TitleSpecial>
+
+    <CategoryHtml html={topText} mt="24px" p="16px" />
 
     <RecipeSearchBar />
 
@@ -131,6 +134,8 @@ const RecipeCategorySections = ({ title, sections = [], uncategorized = [] }) =>
         <RecipeSection title="Công Thức Khác" href={ALL_RECIPES_HREF} articles={uncategorized} />
       )}
     </Flex>
+
+    <CategoryHtml html={bottomContent} mt="40px" p="20px" />
   </Flex>
 );
 

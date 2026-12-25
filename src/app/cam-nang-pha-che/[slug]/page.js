@@ -9,7 +9,8 @@ import {
   BASE_PATH,
   NEWS_TYPE,
   buildArticleMetadata,
-  getArticle
+  getArticle,
+  getRecipeRootName
 } from '../_lib/recipe-article';
 
 // /cam-nang-pha-che/[slug] dùng chung cho danh mục và bài viết: tìm danh mục trước, không có thì là bài viết.
@@ -61,6 +62,8 @@ const CongThucDetailPage = async ({ params }) => {
         title={category.name}
         basePath="/cam-nang-pha-che"
         categoryId={category.id}
+        topText={category.top_text}
+        bottomContent={category.bottom_content}
         pageSize={12}
       />
     );
@@ -71,13 +74,15 @@ const CongThucDetailPage = async ({ params }) => {
   const article = await getArticle(slug).catch(() => null);
   if (article?.newsCategory?.slug) permanentRedirect(buildArticlePath(BASE_PATH, article, slug));
 
+  const rootName = await getRecipeRootName();
+
   return (
     <ArticleDetailClient
       slug={slug}
       type={NEWS_TYPE}
       basePath="/cam-nang-pha-che"
-      breadcrumbTitle="Cẩm Nang Pha Chế"
-      backLabel="Quay lại Cẩm Nang Pha Chế"
+      breadcrumbTitle={rootName}
+      backLabel={`Quay lại ${rootName}`}
     />
   );
 };
