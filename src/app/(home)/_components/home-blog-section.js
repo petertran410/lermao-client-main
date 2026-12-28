@@ -1,6 +1,7 @@
 // src/app/(home)/_components/home-blog-section.js
 'use client';
 
+import { useArticleRootNames } from '@/services/news-category.service';
 import { IMG_ALT, PX_ALL } from '@/utils/const';
 import { convertSlugURL } from '@/utils/helper-server';
 import { AspectRatio, Box, Button, Flex, IconButton, Image, Text } from '@chakra-ui/react';
@@ -133,6 +134,7 @@ const BlogRow = ({ title, articles, basePath }) => {
 // Main Component — 3 sections stacked
 // ═══════════════════════════════════════════
 const HomeBlogSection = ({ congThucArticles = [], workshopArticles = [], newsArticles = [] }) => {
+  const articleRootNames = useArticleRootNames();
   const hasAny = congThucArticles.length || workshopArticles.length || newsArticles.length;
   if (!hasAny) return null;
 
@@ -140,7 +142,7 @@ const HomeBlogSection = ({ congThucArticles = [], workshopArticles = [], newsArt
     <Box px={PX_ALL} py={{ xs: '40px', md: '0' }} mt="40px">
       <Flex direction="column" gap={{ xs: '48px', lg: '56px' }}>
         {/* <BlogRow title="Công thức pha chế" articles={congThucArticles} basePath="/cam-nang-pha-che" /> */}
-        <BlogRow title="Workshop Pha Chế" articles={workshopArticles} basePath="/workshop-pha-che" />
+        <BlogRow title={articleRootNames.WORKSHOP} articles={workshopArticles} basePath="/workshop-pha-che" />
         {/* <BlogRow title="Tin tức" articles={newsArticles} basePath="/tin-tuc" /> */}
       </Flex>
 
