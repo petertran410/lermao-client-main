@@ -1,6 +1,6 @@
 'use client';
 
-import { IMG_ALT, PX_ALL, RECIPE_ROOT_NAME } from '@/utils/const';
+import { IMG_ALT, PX_ALL } from '@/utils/const';
 import { ROOT_CATEGORY_NAME } from '@/utils/root-category';
 import {
   Box,
@@ -20,7 +20,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { useQueryMenuCategories } from '@/services/category.service';
-import { useQueryRecipeMenuCategories } from '@/services/news-category.service';
+import { useArticleRootNames, useQueryRecipeMenuCategories } from '@/services/news-category.service';
 import CartHeader from './_components/cart-header';
 import CartHeaderMobile from './_components/cart-header-mobile';
 
@@ -31,7 +31,8 @@ const Header = () => {
   const [openDropdown, setOpenDropdown] = useState(null);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const { data: productMenu } = useQueryMenuCategories();
-  const { data: recipeMenu } = useQueryRecipeMenuCategories();
+  const { data: recipeCategories } = useQueryRecipeMenuCategories();
+  const articleRootNames = useArticleRootNames();
 
   const closeDropdown = () => {
     setOpenDropdown(null);
@@ -57,16 +58,16 @@ const Header = () => {
       href: '/'
     },
     {
-      title: recipeMenu?.title || RECIPE_ROOT_NAME,
+      title: articleRootNames.CONG_THUC_PHA_CHE,
       href: '/cam-nang-pha-che',
-      dropdownItems: recipeMenu?.items
+      dropdownItems: recipeCategories
     },
     {
-      title: 'Workshop Pha Chế',
+      title: articleRootNames.WORKSHOP,
       href: '/workshop-pha-che'
     },
     {
-      title: 'Tin Tức',
+      title: articleRootNames.NEWS,
       href: '/tin-tuc'
     }
     // {

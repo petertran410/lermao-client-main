@@ -1,6 +1,7 @@
 'use client';
 
 import { useQueryCategoryList } from '@/services/category.service';
+import { useArticleRootNames } from '@/services/news-category.service';
 import { IMG_ALT, PX_ALL } from '@/utils/const';
 import { Box, Link as ChakraLink, Flex, Image, Text } from '@chakra-ui/react';
 import Link from 'next/link';
@@ -10,6 +11,7 @@ const Footer = () => {
   const pathname = usePathname();
   const isIntroPage = pathname === '/gioi-thieu';
   const { data: CATEGORY_LIST = [] } = useQueryCategoryList();
+  const articleRootNames = useArticleRootNames();
   const MENU_LINKS = [
     {
       title: 'Giới Thiệu',
@@ -32,7 +34,7 @@ const Footer = () => {
       href: '/nguyen-lieu-pha-che/bot-pha-che-lermao'
     },
     {
-      title: 'Workshop Pha Chế',
+      title: articleRootNames.WORKSHOP,
       href: '/workshop-pha-che'
     }
   ];
@@ -47,7 +49,7 @@ const Footer = () => {
       href: 'https://zalo.me/4415290839928975010'
     },
     {
-      title: 'Tin Tức',
+      title: articleRootNames.NEWS,
       href: '/tin-tuc'
     },
     {

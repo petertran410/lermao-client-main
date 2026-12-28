@@ -2,8 +2,8 @@
 'use client';
 
 import ScrollableTabs from '@/components/scrollable-tabs';
-import { useQueryRecipeMenuCategories } from '@/services/news-category.service';
-import { IMG_ALT, PX_ALL, RECIPE_ROOT_NAME } from '@/utils/const';
+import { useArticleRootNames } from '@/services/news-category.service';
+import { IMG_ALT, PX_ALL } from '@/utils/const';
 import { Box, Flex, Image, Text } from '@chakra-ui/react';
 import Link from 'next/link';
 import { useState } from 'react';
@@ -11,7 +11,7 @@ import { useState } from 'react';
 const ARTICLE_CATEGORIES = [
   {
     id: 'cong-thuc',
-    name: RECIPE_ROOT_NAME,
+    newsType: 'CONG_THUC_PHA_CHE',
     href: '/cam-nang-pha-che',
     // TODO: Thay description và image theo ý muốn
     description:
@@ -20,7 +20,7 @@ const ARTICLE_CATEGORIES = [
   },
   {
     id: 'workshop',
-    name: 'Workshop Pha Chế',
+    newsType: 'WORKSHOP',
     href: '/workshop-pha-che',
     // TODO: Thay description và image theo ý muốn
     description:
@@ -29,7 +29,7 @@ const ARTICLE_CATEGORIES = [
   },
   {
     id: 'tin-tuc',
-    name: 'Tin tức',
+    newsType: 'NEWS',
     href: '/tin-tuc',
     // TODO: Thay description và image theo ý muốn
     description:
@@ -40,11 +40,9 @@ const ARTICLE_CATEGORIES = [
 
 const ArticleCategoryShowcase = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  // Cùng query với header (dùng chung cache), chỉ lấy tên trang tổng đã sửa trong CMS.
-  const { data: recipeMenu } = useQueryRecipeMenuCategories();
-  const categories = ARTICLE_CATEGORIES.map((item) =>
-    item.id === 'cong-thuc' && recipeMenu?.title ? { ...item, name: recipeMenu.title } : item
-  );
+  // Tên lấy từ CMS (dùng chung cache với header), thiếu thì tên mặc định.
+  const articleRootNames = useArticleRootNames();
+  const categories = ARTICLE_CATEGORIES.map((item) => ({ ...item, name: articleRootNames[item.newsType] }));
   const active = categories[activeIndex];
 
   return (

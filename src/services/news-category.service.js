@@ -1,6 +1,6 @@
 // src/services/news-category.service.js
 import { API } from '@/utils/API';
-import { RECIPE_ROOT_NAME } from '@/utils/const';
+import { ARTICLE_ROOT_NAMES } from '@/utils/const';
 import { useQuery } from '@tanstack/react-query';
 
 const RECIPE_NEWS_TYPE = 'CONG_THUC_PHA_CHE';
@@ -26,17 +26,27 @@ export const buildRecipeMenuItems = (res) => {
   return items;
 };
 
-// Mục "Cẩm Nang Pha Chế" trên header: { title, items }. title lấy từ danh mục gốc; lỗi -> tên mặc định, không mất dropdown. API đã lọc theo site lermao (X-Site-Code) và is_active=true.
+// Danh mục con trong dropdown của mục Cẩm Nang. API đã lọc theo site lermao (X-Site-Code) và is_active=true.
 export const useQueryRecipeMenuCategories = () =>
   useQuery({
     queryKey: ['GET_RECIPE_MENU_CATEGORIES_CLIENT'],
     queryFn: async () => {
-      const params = { type: RECIPE_NEWS_TYPE };
-      const [list, rootRes] = await Promise.all([
-        API.request({ url: '/api/news-category/client/list', params }),
-        API.request({ url: '/api/news-category/client/root', params }).catch(() => null)
-      ]);
-      return { title: rootRes?.root?.name || RECIPE_ROOT_NAME, items: buildRecipeMenuItems(list) };
+      const response = await API.request({
+        url: '/api/news-category/client/list',
+        params: { type: RECIPE_NEWS_TYPE }
+      });
+      return buildRecipeMenuItems(response);
     },
     staleTime: 10 * 60 * 1000
   });
+
+// Tên các trang tổng bài viết sửa trong CMS, theo loại: { CONG_THUC_PHA_CHE, WORKSHOP, NEWS }.
+// Đang tải / API lỗi / loại chưa có trong CMS -> tên mặc định. Header, footer, trang chủ dùng chung 1 lần gọi.
+export const useArticleRootNames = () => {
+  const { data } = useQuery({
+    queryKey: ['GET_ARTICLE_ROOT_NAMES_CLIENT'],
+    queryFn: () => API.request({ url: '/api/news-category/client/root-names' }),
+    staleTime: 10 * 60 * 1000
+  });
+  return { ...ARTICLE_ROOT_NAMES, ...data };
+};

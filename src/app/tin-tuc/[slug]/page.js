@@ -1,3 +1,4 @@
+import { getArticleRootName } from '@/utils/article-root';
 import { META_DESCRIPTION, META_URL } from '@/utils/helper-server';
 import { serverFetchJSON } from '@/utils/server-fetch';
 import ArticleDetailClient from '@/components/article-detail-template';
@@ -41,16 +42,17 @@ export async function generateMetadata({ params }) {
   }
 }
 
-const TinTucDetailPage = ({ params }) => {
+const TinTucDetailPage = async ({ params }) => {
   const { slug } = params;
+  const rootName = await getArticleRootName(NEWS_TYPE);
 
   return (
     <ArticleDetailClient
       slug={slug}
       type={NEWS_TYPE}
       basePath="/tin-tuc"
-      breadcrumbTitle="Tin tức"
-      backLabel="Quay lại tin tức"
+      breadcrumbTitle={rootName}
+      backLabel={`Quay lại ${rootName}`}
     />
   );
 };
