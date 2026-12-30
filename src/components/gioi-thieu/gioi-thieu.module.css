@@ -1,0 +1,3766 @@
+/* =========================================================
+   TRANG GIỚI THIỆU GẤU LERMAO — CSS Module
+
+   Chỉ có hiệu lực bên trong trang này (mọi thứ nằm trong .page),
+   không làm thay đổi giao diện các trang khác của site.
+
+   Bảng màu LerMao:
+   Aqua #5DD2F9 · Jet #162D3C · Gold #D79609 · Raspberry #DD2746
+   Pale Sky #B5D1E2 · Cool Sky #5FB7F4 · Baltic #005A9F
+   Gradient chữ câu trích: Baltic #005A9F → #0090CC (cùng tông xanh với gradient tiêu đề
+   trang chủ lermao.com #00B7E9 → #77D0E8 nhưng đậm hơn để nổi rõ trên nền trắng)
+   Đổi màu toàn trang: sửa các biến trong .page bên dưới.
+   ========================================================= */
+
+/* ---------- NỀN TẢNG ---------- */
+.page {
+  --aqua: #5DD2F9;
+  --jet: #162D3C;
+  --gold: #D79609;
+  --raspberry: #DD2746;
+  --cool-sky: #5FB7F4;
+  --baltic: #005A9F;
+  /* Gradient chữ thương hiệu, từ trái sang phải. Độ tương phản trên nền trắng: 7,1 và 3,6
+     (chữ to, đậm cần từ 3 trở lên để dễ đọc). Màu nhạt hơn mức này thì chữ bị chìm. */
+  --brand-text-from: #005A9F;
+  --brand-text-to: #0090CC;
+
+  --white: #ffffff;
+  --offwhite: #F7FCFE;
+  --bg-soft: #F4FBFE;
+  --ink-soft: #516B7A;
+  --line: rgba(22, 45, 60, .10);
+  --aqua-soft: rgba(93, 210, 249, .10);
+  --pale-soft: rgba(181, 209, 226, .32);
+
+  --shadow: 0 18px 50px rgba(22, 45, 60, .10);
+  --radius-lg: 28px;
+  --container: 1180px;
+  /* Khoảng chừa cho header dính khi bấm link cuộn tới một phần của trang. */
+  /* Header chung cao 100px (từ 992px) và 72px (nhỏ hơn, đổi ngay bên dưới), cộng 16px. */
+  --header-offset: 116px;
+  /* Khoảng cách trên / dưới của mỗi phần (section). Máy tính 72px, máy tính bảng 60px, điện thoại 48px
+     (đổi ở cuối file). Các phần có khoảng riêng (Hero, Câu chuyện, Giải pháp…) đều tính theo số này,
+     nên muốn cả trang thoáng hoặc gọn hơn thì chỉ cần sửa ở đây. */
+  --section-y: 72px;
+  /* Mức gọn: 52px, máy tính bảng 40px, điện thoại 36px. Dùng cho BID, Dấu ấn, Sự kiện, Hệ sinh thái,
+     lề dưới Cột mốc, lề trên phần đầu trang và Câu chuyện, để các chỗ nối giữa những phần này đều nhau. */
+  --section-y-tight: max(36px, calc(var(--section-y) - 20px));
+  /* Khoảng cách dòng của tiêu đề. Tiếng Việt có dấu chồng (ế, Ứ, Ẩ) và dấu nặng dưới chữ (ạ, ụ):
+     để thấp hơn mức này thì dấu của dòng dưới chạm dấu hoặc đuôi chữ (g, y, p, ạ) của dòng trên. */
+  --lh-display: 1.24; /* tiêu đề lớn (H1, H2, tiêu đề các phần) */
+  --lh-heading: 1.32; /* tiêu đề thẻ, tiêu đề bước */
+  /* Thang cỡ chữ tiêu đề: mỗi khoảng màn hình một cỡ cố định, không co giãn liên tục theo bề rộng.
+     Các tiêu đề cùng vai trò dùng chung 1 cỡ, để trang đồng đều và dễ sửa.
+     Số ở đây cho máy tính từ 1200px; máy tính nhỏ (981–1199px), máy tính bảng, điện thoại đổi ở cuối file.
+     Muốn đổi cỡ một nhóm tiêu đề thì sửa ở đây, đừng đặt cỡ riêng cho từng tiêu đề. */
+  --fs-display-xl: 60px; /* tiêu đề lớn nhất: Khác biệt, BID, Tầm nhìn – Sứ mệnh */
+  --fs-display: 52px; /* tiêu đề chính: H1 đầu trang, tiêu đề các phần còn lại */
+  --fs-display-sm: 44px; /* tiêu đề cột hẹp (Câu chuyện, Hệ sinh thái, Nguyên liệu) và con số lớn (dải con số, năm cột mốc) */
+  --fs-accent: 34px; /* dòng chữ tô gradient: câu trích, tiêu đề khu ảnh */
+
+  /* Inter phần tiếng Việt đứng trước, phần latin sau (xem _fonts/inter.js). */
+  font-family: var(--font-inter-vi, Inter), var(--font-inter, Inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--jet);
+  background: var(--white);
+}
+
+.page,
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+/* CSS chung của site có "* { font-weight: 400 }" làm chữ bọc trong thẻ con (span, link, blockquote…) mất độ đậm của khối cha.
+   Trả về kế thừa; :where giữ độ ưu tiên thấp để các class có độ đậm riêng vẫn thắng. */
+:where(.page) :not(h1, h2, h3, h4, b, strong) {
+  font-weight: inherit;
+}
+
+@media (max-width: 991px) {
+  .page {
+    --header-offset: 88px;
+  }
+}
+
+/* Footer chung kéo lên 70px ở trang này trên điện thoại (footer.js): chừa chỗ để không đè khung liên hệ. */
+@media (max-width: 767px) {
+  .page {
+    padding-bottom: 70px;
+  }
+}
+
+.page ::selection {
+  background: var(--aqua);
+  color: var(--jet);
+}
+
+.page section[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Bấm link trong trang thì tiêu điểm bàn phím chuyển tới phần đó (InPageScroll.js):
+   không vẽ khung quanh cả phần, giống khi bấm link # thường. */
+.page section[id][tabindex="-1"]:focus {
+  outline: none;
+}
+
+.page a:focus-visible,
+.page summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(calc(100% - 40px), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding: var(--section-y) 0;
+}
+
+/* ---------- CHỮ ---------- */
+/* Các class này quyết định giao diện, không phụ thuộc thẻ: ví dụ tiêu đề các bước BID là <h4>
+   nhưng dùng class .h3, nên đổi cấp thẻ cho đúng SEO mà giao diện không đổi. */
+.h1,
+.h2,
+.h3 {
+  margin-top: 0;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+/* Một dòng của tiêu đề đã chia dòng sẵn (xem Title trong content.js).
+   Màn hình hẹp không đủ chỗ thì dòng tự gập, chia đều hai nửa cho cân. */
+.titleLine {
+  display: block;
+  text-wrap: balance;
+}
+
+/* Link nằm trong tiêu đề (ví dụ "Trân Châu Nấu Nhanh" ở phần Hành trình):
+   giữ nguyên màu và độ đậm của tiêu đề, chỉ hiện gạch chân khi rê chuột hoặc chọn bằng bàn phím. */
+.titleLink {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.titleLink:hover,
+.titleLink:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+}
+
+/* Link nằm giữa đoạn văn (ví dụ "LerMao" đầu đoạn giới thiệu, dẫn về trang chủ):
+   chữ đậm màu xanh thương hiệu, không gạch chân (theo yêu cầu chủ trang).
+   Chỉ hiện gạch chân khi rê chuột hoặc chọn bằng bàn phím, để người dùng biết đây là link. */
+.textLink {
+  color: var(--baltic);
+  font-weight: 700;
+  text-decoration-line: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .2em;
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  text-decoration-line: underline;
+}
+
+/* Một cụm giữ liền trong dòng (giữa hai dấu "|"), chỉ gập giữa các cụm.
+   Dùng nowrap thay vì inline-block để gạch chân của link vẫn chạy liền dưới chữ. */
+.titleChunk {
+  white-space: nowrap;
+}
+
+/* Từ ghép, tên riêng giữ liền trong đoạn văn (danh sách ở cum-tu-giu-lien.js, in bằng VnText). */
+.keep {
+  white-space: nowrap;
+}
+
+.h1 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: -.04em;
+  margin-bottom: 24px;
+}
+
+.h2 {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: -.03em;
+  margin-bottom: 18px;
+}
+
+.h3 {
+  font-size: 24px;
+  line-height: var(--lh-heading);
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+
+.p {
+  margin: 0 0 1em;
+  color: var(--ink-soft);
+  font-size: 17px;
+}
+
+.lead {
+  font-size: 19px;
+  max-width: 650px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--baltic);
+  /* Nhãn có thể là <h1>/<h2> (xem Hero, Story): bỏ lề trên mặc định của thẻ tiêu đề */
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--gold);
+}
+
+.sectionHead {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+/* ---------- NÚT ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: .25s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Raspberry = hành động chính · Jet = cấu trúc · Trắng = phụ */
+.btnPrimary {
+  background: var(--raspberry);
+  color: #fff;
+  box-shadow: 0 12px 26px rgba(221, 39, 70, .20);
+}
+
+.btnPrimary:hover {
+  filter: brightness(.94);
+  box-shadow: 0 16px 30px rgba(221, 39, 70, .25);
+}
+
+.btnDark {
+  background: var(--jet);
+  color: #fff;
+}
+
+.btnDark:hover {
+  background: var(--baltic);
+  box-shadow: 0 14px 28px rgba(0, 90, 159, .18);
+}
+
+.btnLight {
+  background: #fff;
+  color: var(--jet);
+  border-color: rgba(22, 45, 60, .12);
+}
+
+.btnLight:hover {
+  background: rgba(181, 209, 226, .24);
+  border-color: rgba(0, 90, 159, .16);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* Điện thoại (≤ 520px): 2 nút (đầu trang, khung liên hệ cuối trang) không đủ chỗ đứng cạnh nhau,
+   nên xếp chồng và cùng rộng hết khung, thay vì 2 nút dài ngắn khác nhau. */
+@media (max-width: 520px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Máy tính bảng nằm ngang / laptop nhỏ (981–1066px, ví dụ iPad ngang 1024px): cột chữ phần đầu trang hẹp
+   nên 2 nút đầu trang bị đẩy thành 2 hàng, dài ngắn khác nhau. Cho xếp chồng và cùng rộng như trên điện thoại.
+   Từ 1067px trở lên 2 nút tự đứng cạnh nhau (đo 22/12/2026). */
+@media (min-width: 981px) and (max-width: 1066px) {
+  .heroCopy .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* ---------- HEADER (chỉ dùng khi chạy độc lập) ---------- */
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  background: rgba(255, 255, 255, .92);
+  border-bottom: 1px solid rgba(22, 45, 60, .08);
+  box-shadow: 0 8px 24px rgba(22, 45, 60, .035);
+}
+
+.nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  font-size: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: var(--aqua);
+  color: var(--jet);
+  font-size: 20px;
+  box-shadow: 0 8px 20px rgba(93, 210, 249, .28);
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.navLink {
+  position: relative;
+  color: var(--jet);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.navLink:hover {
+  color: var(--baltic);
+}
+
+/* Mục của phần đang đọc (NavLinks.js gắn aria-current): chữ xanh, vạch aqua dưới chữ mở ra từ giữa. */
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--aqua);
+  scale: 0 1;
+  transition: scale .3s ease;
+}
+
+.navLink[aria-current="true"] {
+  color: var(--baltic);
+}
+
+.navLink[aria-current="true"]::after {
+  scale: 1 1;
+}
+
+.mobileNav {
+  display: none;
+}
+
+.mobileNavToggle {
+  cursor: pointer;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.mobileNavToggle::-webkit-details-marker {
+  display: none;
+}
+
+.mobileNavMenu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 220px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+}
+
+.mobileNavLink {
+  padding: 10px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: none;
+}
+
+.mobileNavLink:hover {
+  background: var(--aqua-soft);
+}
+
+/* Mục của phần đang đọc (MobileNav.js gắn aria-current). */
+.mobileNavLink[aria-current="true"] {
+  color: var(--baltic);
+  background: var(--aqua-soft);
+  box-shadow: inset 3px 0 0 var(--aqua);
+}
+
+/* ---------- BREADCRUMB ---------- */
+.breadcrumb {
+  background: #fff;
+  border-bottom: 1px solid rgba(22, 45, 60, .06);
+}
+
+.breadcrumbInner {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.breadcrumbLink {
+  color: var(--baltic);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.breadcrumbLink:hover {
+  color: var(--raspberry);
+}
+
+.breadcrumbSep {
+  color: rgba(22, 45, 60, .34);
+}
+
+.breadcrumbCurrent {
+  color: var(--jet);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  /* Trên mỏng hơn dưới: ngay trên đã có thanh đường dẫn (Trang chủ / Giới thiệu LerMao),
+     và cột chữ được căn giữa theo ảnh nên tự lùi xuống thêm khoảng 30px. */
+  padding: var(--section-y-tight) 0 calc(var(--section-y) - 4px);
+  background:
+    radial-gradient(circle at 84% 18%, rgba(93, 210, 249, .30), transparent 28%),
+    radial-gradient(circle at 8% 84%, rgba(181, 209, 226, .20), transparent 24%),
+    linear-gradient(135deg, #fff 0%, var(--offwhite) 52%, rgba(93, 210, 249, .16) 100%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  bottom: -120px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: rgba(95, 183, 244, .14);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: .95fr 1.05fr;
+  align-items: center;
+  gap: 64px;
+}
+
+.heroCopy {
+  position: relative;
+  z-index: 2;
+}
+
+.heroAccent {
+  color: var(--baltic);
+}
+
+.heroVisual {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.visualStage {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  border-radius: 40px;
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .58)),
+    var(--aqua);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, .94);
+}
+
+.visualStage::before {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  border: 1px dashed rgba(22, 45, 60, .18);
+  border-radius: 30px;
+}
+
+.heroImageFrame {
+  position: absolute;
+  inset: 24px;
+  border-radius: 30px;
+  overflow: clip;
+  min-width: 0;
+  background: var(--pale-soft);
+  box-shadow: 0 26px 54px rgba(22, 45, 60, .16);
+  border: 1px solid rgba(22, 45, 60, .08);
+  z-index: 1;
+}
+
+/* ---------- CON SỐ (cuối phần đầu trang) ---------- */
+.stats {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 56px 0 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 24px;
+  border: 1px solid rgba(22, 45, 60, .08);
+  background: rgba(255, 255, 255, .86);
+  box-shadow: 0 18px 44px rgba(22, 45, 60, .08);
+  backdrop-filter: blur(8px);
+}
+
+.stat {
+  padding: 26px 20px 24px;
+  text-align: center;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+
+/* Số lớn tô cùng gradient xanh với câu trích ở phần Câu chuyện */
+.statValue {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  font-size: var(--fs-display-sm);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-text-from);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .statValue {
+    background: linear-gradient(90deg, var(--brand-text-from), var(--brand-text-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.statLabel {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- KHÁC BIỆT (nền tối) ---------- */
+.statement {
+  padding: max(40px, calc(var(--section-y) - 16px)) 0;
+  color: #fff;
+  background:
+    radial-gradient(circle at 14% 18%, rgba(93, 210, 249, .08), transparent 26%),
+    radial-gradient(circle at 88% 80%, rgba(221, 39, 70, .055), transparent 22%),
+    var(--jet);
+}
+
+.statementInner {
+  text-align: center;
+  max-width: 980px;
+  margin: auto;
+}
+
+.statementTitle {
+  font-size: var(--fs-display-xl);
+  margin-bottom: 22px;
+  color: #fff;
+}
+
+.statementAccent {
+  color: var(--aqua);
+}
+
+.statementLead {
+  color: rgba(255, 255, 255, .84);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.differenceGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.differenceCard {
+  background: rgba(255, 255, 255, .065);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 20px;
+  padding: 23px;
+}
+
+.differenceTitle {
+  color: var(--aqua);
+  font-size: 20px;
+}
+
+.differenceText {
+  color: rgba(255, 255, 255, .87);
+  margin: 0;
+  font-size: 16px;
+}
+
+/* ---------- CÂU CHUYỆN THƯƠNG HIỆU ---------- */
+.story {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  /* Lề dưới mỏng hơn lề trên: phần Hành trình ngay sau cũng nền sáng, không có đường ranh rõ,
+     nên lề của 2 phần nhìn như một khoảng trống liền nhau. */
+  padding-block: var(--section-y-tight) max(32px, calc(var(--section-y) - 32px));
+  background:
+    radial-gradient(circle at 88% 12%, rgba(93, 210, 249, .15), transparent 24%),
+    radial-gradient(circle at 8% 88%, rgba(181, 209, 226, .18), transparent 23%),
+    linear-gradient(135deg, #fff 0%, var(--offwhite) 58%, rgba(93, 210, 249, .09) 100%);
+}
+
+.story::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  right: -110px;
+  bottom: -110px;
+  background: rgba(93, 210, 249, .10);
+  pointer-events: none;
+}
+
+.storyGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+
+.storyVisual {
+  min-height: 650px;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 82% 18%, rgba(93, 210, 249, .22), transparent 24%),
+    linear-gradient(180deg, rgba(181, 209, 226, .28), rgba(93, 210, 249, .06)),
+    #fff;
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  border: 1px solid rgba(0, 90, 159, .10);
+  padding: 22px;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.storyVisual::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(93, 210, 249, .12);
+  top: -70px;
+  left: -50px;
+}
+
+.storyVisual::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: rgba(221, 39, 70, .08);
+  right: -50px;
+  bottom: -60px;
+}
+
+.storyVisualFrame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  min-height: 560px;
+  border-radius: 28px;
+  overflow: clip;
+  min-width: 0;
+  background: var(--pale-soft);
+  border: 1px solid rgba(22, 45, 60, .08);
+  box-shadow: var(--shadow);
+}
+
+.storyCopy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+}
+
+.storyTitle {
+  /* Tiêu đề cột hẹp: cỡ lớn hơn thì "Khởi Nguồn Từ Bài Toán" gập dòng. */
+  font-size: var(--fs-display-sm);
+  line-height: var(--lh-display);
+  letter-spacing: -.04em;
+  margin-bottom: 18px;
+  max-width: 610px;
+}
+
+.storyLead {
+  max-width: 560px;
+  margin-bottom: 30px;
+}
+
+.storyPillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.pillar {
+  position: relative;
+  border: 1px solid rgba(22, 45, 60, .08);
+  border-radius: 20px;
+  padding: 24px 22px 22px;
+  background: rgba(255, 255, 255, .90);
+  box-shadow: 0 12px 28px rgba(22, 45, 60, .055);
+  overflow: clip;
+  min-width: 0;
+}
+
+.pillar::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), rgba(215, 150, 9, .12));
+}
+
+.pillar:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--aqua), rgba(93, 210, 249, .12));
+}
+
+.pillarTitle {
+  margin-bottom: 10px;
+}
+
+.quote {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  /* Khung là <figure>: bỏ lề mặc định của trình duyệt, chỉ giữ khoảng cách phía trên. */
+  margin: 28px 0 0;
+  padding: 26px 26px;
+  border: 1px solid rgba(0, 90, 159, .10);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .76);
+  text-align: center;
+  font-size: var(--fs-accent);
+  line-height: 1.3;
+  font-weight: 900;
+  color: var(--jet);
+  box-shadow: 0 12px 28px rgba(22, 45, 60, .05);
+}
+
+/* Mỗi dòng ôm vừa chữ và tô gradient thương hiệu từ đầu đến cuối dòng.
+   Dùng chung cho câu trích dẫn (phần Câu chuyện) và tiêu đề khu ảnh (phần Dấu ấn).
+   Phần đệm .12em trên dưới (bù bằng lề âm) để dấu tiếng Việt và đuôi chữ không bị cắt màu. */
+.quote .titleLine,
+.directionPhotoCaption .titleLine {
+  width: fit-content;
+  margin: -.12em auto;
+  padding: .12em .06em;
+  color: var(--brand-text-from);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .quote .titleLine,
+  .directionPhotoCaption .titleLine {
+    background: linear-gradient(90deg, var(--brand-text-from), var(--brand-text-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Dòng 1 nằm giữa khung. Dòng 2 nhích sang phải đúng bằng bề rộng dấu “ ,
+   nên chữ "Vận" thẳng hàng với chữ "Nghiên" và dấu ” lòi ra ngoài chữ "Tâm". */
+.quote .titleLine:last-child {
+  translate: .62em 0;
+}
+
+.quote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--raspberry);
+}
+
+/* Câu trích (<blockquote>): bỏ lề mặc định của trình duyệt. */
+.quoteText {
+  margin: 0;
+}
+
+/* Người nói câu trích (<figcaption>), dưới câu trích: "— Lê Thị Hoàng Anh, CEO & Founder Công ty…".
+   Chữ nhỏ, thường, để câu trích vẫn là điểm nhấn. Các dòng được chia đều độ dài (text-wrap: balance),
+   nên không có dòng cuối chỉ còn 1–2 chữ. Tên người đậm màu jet; khi có link thì đậm xanh thương hiệu (.textLink). */
+.quoteBy {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.quoteByName {
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--jet);
+}
+
+/* Tên công ty xuống dòng cả cụm, không bị cắt kiểu "…Công ty TNHH / Xuất Nhập Khẩu…".
+   Máy tính: "— Tên, CEO & Founder" / "Công ty TNHH Xuất Nhập Khẩu Hi Sweetie Việt Nam".
+   Máy tính bảng dọc: cả câu 1 dòng. Điện thoại: tên công ty gập 2 dòng bên trong khối. */
+.quoteByCompany {
+  display: inline-block;
+}
+
+/* ---------- HÀNH TRÌNH (nền xanh nhạt) ---------- */
+.journey {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  padding-top: max(32px, calc(var(--section-y) - 32px)); /* bằng lề dưới phần Câu chuyện */
+  padding-bottom: var(--section-y-tight);
+  background:
+    radial-gradient(circle at 88% 14%, rgba(93, 210, 249, .14), transparent 26%),
+    linear-gradient(180deg, rgba(181, 209, 226, .14) 0%, rgba(181, 209, 226, .34) 100%),
+    #fff;
+}
+
+/* 5 cột mốc kiểu "thẻ treo trên chuỗi trân châu" (xem Journey.js).
+   Máy tính (từ 1180px): 5 thẻ cùng 1 hàng, chuỗi hạt chấm chạy ngang phía trên, mỗi thẻ treo dưới 1 hạt.
+   Hàng thẻ rộng hơn khung chữ của trang (--container riêng: 1360px thay vì 1180px) để thẻ không bị bóp hẹp.
+   Hẹp hơn: thẻ xếp chồng, chuỗi chạy dọc bên trái (xem mục "HÀNH TRÌNH XẾP CHỒNG" phía dưới).
+   --pearl: cỡ hạt trân châu; --thread: độ dài sợi dây từ hạt xuống thẻ.
+   --dot: bán kính chấm trên chuỗi (2.5px = chấm đường kính 5px); --dot-step: khoảng cách giữa tâm 2 chấm. */
+.journeyTrack {
+  --container: 1360px;
+  --pearl: 30px;
+  --thread: 26px;
+  --dot: 2.5px;
+  --dot-step: 11px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, calc(2.3vw - 13px), 20px);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chuỗi hạt chấm: dải chấm tròn tô gradient xanh đen → aqua, mờ dần ở đầu bên phải (hành trình còn tiếp).
+   Màu và phần mờ dần nằm ở nền; mask chỉ đục các chấm tròn. Chỉ để trang trí.
+   Chỉ dùng 1 lớp mask: 2 lớp mask chồng nhau (mask-composite) làm Chrome lộ 2 vệt mảnh dọc mép trên và
+   mép dưới dải khi màn hình phóng to không tròn số (125%, 150%…). */
+.journeyTrack::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--pearl) / 2);
+  left: -20px;
+  right: -60px;
+  height: 10px;
+  translate: 0 -50%;
+  background: linear-gradient(90deg, var(--jet) 0%, #12456C 40%, var(--baltic) 68%, #3EAADB 84%, rgba(93, 210, 249, .5) 92%, rgba(93, 210, 249, 0) 100%);
+  -webkit-mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .6px)) 0 50% / var(--dot-step) 100% repeat-x;
+  mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .6px)) 0 50% / var(--dot-step) 100% repeat-x;
+  pointer-events: none;
+}
+
+.milestone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Hạt trân châu đen bóng: đốm sáng nhỏ góc trên trái, tối dần xuống dưới, đổ bóng mỏng. */
+.milestonePearl {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--pearl);
+  height: var(--pearl);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .85) 0 5%, rgba(255, 255, 255, 0) 15%),
+    radial-gradient(circle at 55% 60%, #3D5767 0%, #1C3445 50%, #0A1820 100%);
+  box-shadow:
+    inset -3px -4px 7px rgba(0, 0, 0, .34),
+    0 5px 10px -3px rgba(22, 45, 60, .32);
+}
+
+/* Sợi dây từ hạt xuống thẻ. */
+.milestonePearl::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: var(--thread);
+  translate: -50% 0;
+  background: linear-gradient(var(--jet), rgba(22, 45, 60, .25));
+}
+
+/* Thẻ: 5 thẻ cùng hàng luôn cao bằng nhau (flex: 1 trong ô lưới). */
+.milestoneCard {
+  flex: 1;
+  align-self: stretch;
+  margin-top: var(--thread);
+  padding: 10px 10px 24px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 90, 159, .06),
+    0 26px 46px -30px rgba(22, 45, 60, .6);
+}
+
+.milestoneImageFrame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: clip;
+  min-width: 0;
+  background: var(--pale-soft);
+}
+
+.milestoneMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 20px 4px 10px;
+}
+
+.milestoneYear {
+  font-size: var(--fs-display-sm);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  color: var(--jet);
+}
+
+.milestoneTag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--baltic);
+}
+
+.milestoneBody {
+  padding: 0 4px;
+}
+
+.milestoneTitle {
+  margin-bottom: 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+/* Mô tả rộng tối đa 236px: ở mọi cỡ màn hình, 5 đoạn mô tả (khoảng 70 ký tự) đều gập đúng 3 dòng. */
+.milestoneText {
+  max-width: 236px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  /* Tránh 1 chữ lẻ loi ở dòng cuối. Trình duyệt chưa hỗ trợ thì xuống dòng như thường. */
+  text-wrap: pretty;
+}
+
+/* Cột mốc cuối danh sách (mục tiêu 2027): hạt aqua phát sáng to hơn một chút, dây aqua, thẻ viền aqua,
+   năm màu xanh Baltic, nhãn dạng viên tròn có chấm sáng. */
+.milestone:last-child .milestonePearl {
+  width: calc(var(--pearl) + 4px);
+  height: calc(var(--pearl) + 4px);
+  margin-top: -2px;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .9) 0 6%, rgba(255, 255, 255, 0) 17%),
+    radial-gradient(circle at 55% 60%, #9AE6FC 0%, #34B6E8 46%, var(--baltic) 100%);
+  box-shadow:
+    inset -3px -4px 7px rgba(0, 50, 95, .3),
+    0 0 0 5px rgba(93, 210, 249, .2),
+    0 0 0 10px rgba(93, 210, 249, .08),
+    0 6px 12px -3px rgba(0, 90, 159, .36);
+}
+
+.milestone:last-child .milestonePearl::after {
+  height: calc(var(--thread) - 2px);
+  background: linear-gradient(#1AA5DC, rgba(93, 210, 249, .45));
+}
+
+/* Hạt to hơn 4px, nhô lên 2px: dây và thẻ dời lại 2px để mép dưới 5 thẻ vẫn thẳng hàng. */
+.milestone:last-child .milestoneCard {
+  margin-top: calc(var(--thread) - 2px);
+  box-shadow:
+    0 0 0 2px rgba(93, 210, 249, .9),
+    0 28px 50px -28px rgba(0, 90, 159, .65);
+}
+
+.milestone:last-child .milestoneYear {
+  color: var(--baltic);
+}
+
+.milestone:last-child .milestoneTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 9px;
+  border-radius: 999px;
+  background: rgba(93, 210, 249, .2);
+  color: #0A6F9E;
+}
+
+.milestone:last-child .milestoneTag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1AA5DC;
+  box-shadow: 0 0 0 3px rgba(93, 210, 249, .3);
+}
+
+/* 5 thẻ cùng hàng: màn hình càng hẹp thì thẻ càng hẹp, nên chữ nhỏ dần theo bề ngang màn hình để năm và nhãn
+   vẫn cùng hàng, tiêu đề vẫn 2 dòng, mô tả vẫn 3 dòng. Từ khoảng 1375px chữ đủ cỡ như thường.
+   Các số tính từ dòng dài nhất: tiêu đề rộng 10,8 lần cỡ chữ ("Trân Châu Nấu Nhanh"), mô tả 13,5 lần, năm 2,55 lần. */
+@media (min-width: 1180px) {
+  .milestoneYear {
+    font-size: clamp(31px, calc(6.5vw - 45.3px), 44px);
+  }
+
+  .milestoneTitle {
+    font-size: clamp(17px, calc(1.68vw - 2.8px), 20px);
+  }
+
+  .milestoneText {
+    font-size: clamp(13.7px, calc(1.35vw - 2.2px), 15px);
+  }
+}
+
+/* ---------- HÀNH TRÌNH XẾP CHỒNG (≤ 1179px) ----------
+   Dưới 1180px, 5 thẻ cùng hàng quá hẹp: thẻ xếp chồng. Chuỗi hạt chạy dọc ở cột trái (--rail),
+   hạt nằm ngang giữa thẻ, dây nằm ngang nối hạt sang thẻ.
+   Thẻ: ảnh 180px bên trái; năm, nhãn, tiêu đề, mô tả bên phải, canh giữa theo chiều cao ảnh. */
+@media (max-width: 1179px) {
+  .journeyTrack {
+    --rail: 56px;
+    --rail-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .journeyTrack::before {
+    top: 0;
+    bottom: -40px;
+    left: calc(var(--rail) / 2);
+    right: auto;
+    width: 10px;
+    height: auto;
+    translate: -50% 0;
+    background: linear-gradient(180deg, var(--jet) 0%, #12456C 40%, var(--baltic) 68%, #3EAADB 84%, rgba(93, 210, 249, .5) 92%, rgba(93, 210, 249, 0) 100%);
+    -webkit-mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .6px)) 50% 0 / 100% var(--dot-step) repeat-y;
+    mask: radial-gradient(circle, #000 var(--dot), transparent calc(var(--dot) + .6px)) 50% 0 / 100% var(--dot-step) repeat-y;
+  }
+
+  .milestone {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--rail-gap);
+  }
+
+  .milestonePearl,
+  .milestone:last-child .milestonePearl {
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  /* Dây nằm ngang: từ mép phải hạt tới mép trái thẻ. */
+  .milestonePearl::after,
+  .milestone:last-child .milestonePearl::after {
+    top: 50%;
+    left: 100%;
+    width: calc((var(--rail) - var(--pearl)) / 2 + var(--rail-gap));
+    height: 2px;
+    translate: 0 -50%;
+    background: linear-gradient(90deg, var(--jet), rgba(22, 45, 60, .25));
+  }
+
+  .milestone:last-child .milestonePearl::after {
+    width: calc((var(--rail) - var(--pearl)) / 2 + var(--rail-gap) - 2px);
+    background: linear-gradient(90deg, #1AA5DC, rgba(93, 210, 249, .45));
+  }
+
+  .milestoneCard {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 24px;
+    padding: 14px 24px 14px 14px;
+  }
+
+  .milestoneCard,
+  .milestone:last-child .milestoneCard {
+    margin-top: 0;
+  }
+
+  .milestoneImageFrame {
+    grid-row: 1 / -1;
+  }
+
+  .milestoneMeta {
+    grid-row: 2;
+    margin: 0 0 10px;
+  }
+
+  .milestoneBody {
+    grid-row: 3;
+    padding: 0;
+  }
+
+  .milestoneText {
+    max-width: 380px;
+  }
+}
+
+/* Máy tính bảng hẹp (641–760px): ảnh nhỏ lại 160px để cột chữ đủ rộng (từ khoảng 300px),
+   5 đoạn mô tả vẫn đều 2 dòng. */
+@media (min-width: 641px) and (max-width: 760px) {
+  .milestoneCard {
+    grid-template-columns: 160px minmax(0, 1fr);
+    column-gap: 20px;
+  }
+}
+
+/* Điện thoại: chuỗi hẹp lại; ảnh 88px nằm cạnh năm và nhãn; tiêu đề và mô tả xuống dưới,
+   trải hết bề ngang thẻ (mô tả vẫn tối đa 236px để 5 thẻ đều 3 dòng như trên máy tính). */
+@media (max-width: 640px) {
+  .journeyTrack {
+    --pearl: 23px;
+    --dot: 2px;
+    --dot-step: 9px;
+    --rail: 36px;
+    --rail-gap: 10px;
+    gap: 18px;
+  }
+
+  .milestoneCard {
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "media meta"
+      "body body";
+    align-items: center;
+    column-gap: 14px;
+    row-gap: 14px;
+    padding: 12px 12px 18px;
+    border-radius: 22px;
+  }
+
+  .milestoneImageFrame {
+    grid-area: media;
+    border-radius: 14px;
+  }
+
+  .milestoneMeta {
+    grid-area: meta;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .milestoneBody {
+    grid-area: body;
+    padding: 0 4px;
+  }
+
+  /* "Đông Lạnh Bắc – Nam" nằm trên 1 dòng ở màn hình 320px */
+  .milestoneTitle {
+    font-size: 19px;
+  }
+
+  .milestoneText {
+    max-width: 236px;
+  }
+}
+
+/* Điện thoại to / máy tính bảng nhỏ (521–640px): thẻ rộng hơn, ảnh lớn hơn chút, mô tả nới ra 310px
+   để 5 đoạn đều 2 dòng (thay vì 3 dòng hẹp, chừa trống nửa thẻ bên phải). */
+@media (min-width: 521px) and (max-width: 640px) {
+  .milestoneCard {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+
+  .milestoneText {
+    max-width: 310px;
+  }
+}
+
+/* ---------- NĂNG LỰC BID (nền tối) ---------- */
+.rd {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  padding-block: var(--section-y-tight);
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(93, 210, 249, .17), transparent 24%),
+    radial-gradient(circle at 90% 82%, rgba(221, 39, 70, .07), transparent 20%),
+    linear-gradient(135deg, var(--jet) 0%, #163B50 64%, var(--baltic) 135%);
+}
+
+/* Lưới ô vuông mờ phía sau */
+.rd::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .42;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, .82), transparent 88%);
+}
+
+/* Chữ "BID" lớn mờ ở góc */
+.rd::after {
+  content: "BID";
+  position: absolute;
+  right: -24px;
+  bottom: -70px;
+  font-size: 190px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.09em;
+  color: rgba(255, 255, 255, .055);
+  pointer-events: none;
+}
+
+.rd .eyebrow {
+  color: var(--aqua);
+  margin-bottom: 14px;
+}
+
+.rdShell {
+  position: relative;
+  z-index: 2;
+  border: 1px solid rgba(93, 210, 249, .12);
+  border-radius: 34px;
+  padding: 52px 42px 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .052), rgba(255, 255, 255, .025));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .06),
+    0 28px 70px rgba(4, 20, 29, .18);
+  backdrop-filter: blur(10px);
+}
+
+.rdHead {
+  margin-bottom: 48px;
+}
+
+.rdTitle {
+  margin: 0;
+  max-width: 720px;
+  color: #fff;
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-display);
+  letter-spacing: -.045em;
+}
+
+/* Ghi chú nhỏ dạng nút bên dưới khung, thẳng hàng với chữ trong khung */
+.rdNote {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 0 42px;
+  padding: 9px 18px 9px 10px;
+  border: 1px solid rgba(93, 210, 249, .24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, .80);
+  font-size: 14px;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+}
+
+.rdNoteIcon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--aqua);
+  color: var(--jet);
+  font-size: 13px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  z-index: 2;
+  /* Là danh sách <ol>: bỏ số và lề mặc định, số bước tự vẽ bằng .stepNumber */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Số thứ tự 01–05 trên mỗi bước, cùng cỡ chữ, độ đậm với nhãn nhỏ của phần BID (.eyebrow).
+   Màu aqua sáng hơn --aqua: nền kính mờ của thẻ sáng hơn nền phần BID, --aqua trên thẻ chỉ đạt
+   tương phản 3,6–4,3. Màu này đạt 4,6–5,5 (chữ nhỏ cần từ 4,5), đo ngày 22/12/2026. */
+.stepNumber {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1;
+  color: #A8E6FC;
+}
+
+/* Thẻ cao vừa đủ chữ (không đặt chiều cao tối thiểu); các thẻ cùng hàng tự cao bằng nhau nhờ grid. */
+.step {
+  position: relative;
+  z-index: 1;
+  padding: 28px 20px 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .095), rgba(255, 255, 255, .052));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .055),
+    0 18px 34px rgba(0, 0, 0, .12);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform .65s ease,
+    border-color .28s ease,
+    background .28s ease,
+    box-shadow .28s ease;
+}
+
+/* Chỉ trên máy có chuột, giống thẻ các phần khác: điện thoại chạm vào thẻ không bị kẹt ở trạng thái này
+   (nền thẻ sáng lên thì số thứ tự bị giảm tương phản). */
+@media (hover: hover) {
+  .step:hover {
+    transform: translateY(-6px);
+    border-color: rgba(93, 210, 249, .34);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .135), rgba(255, 255, 255, .072));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .07),
+      0 26px 48px rgba(0, 0, 0, .18);
+  }
+}
+
+/* Vạch màu trên đầu mỗi bước */
+.step::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: linear-gradient(90deg, var(--aqua), rgba(93, 210, 249, .12));
+}
+
+.step:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--cool-sky), rgba(95, 183, 244, .12));
+}
+
+.step:nth-child(3)::before {
+  background: linear-gradient(90deg, var(--gold), rgba(215, 150, 9, .12));
+}
+
+.step:nth-child(4)::before {
+  background: linear-gradient(90deg, var(--aqua), rgba(93, 210, 249, .12));
+}
+
+.step:nth-child(5)::before {
+  background: linear-gradient(90deg, var(--raspberry), rgba(221, 39, 70, .12));
+}
+
+.stepTitle {
+  /* Máy tính nhỏ (981–1199px), nơi 5 thẻ rất hẹp: 17px (cuối file). */
+  font-size: 20px;
+  color: #fff;
+  line-height: var(--lh-heading);
+}
+
+.stepText {
+  margin: 0;
+  /* Trắng 80%: đủ rõ (độ tương phản từ 5,2) cả ở bước 4–5, chỗ nền ngả sang xanh Baltic. */
+  color: rgba(255, 255, 255, .80);
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+/* ---------- GIẢI PHÁP ---------- */
+/* Lề trên / dưới 48px trên máy tính (36 / 32px máy tính bảng / điện thoại): đủ để chữ và thẻ không dính
+   mép nền tối của phần Sự kiện phía trên và phần Hệ sinh thái phía dưới, mà không để trống quá nhiều. */
+.solutions {
+  padding-block: max(32px, calc(var(--section-y) - 24px));
+  background:
+    radial-gradient(circle at 10% 12%, rgba(181, 209, 226, .12), transparent 20%),
+    #fff;
+}
+
+.solutionsLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "hero research"
+    "hero menu"
+    "ops ops";
+  gap: 18px;
+  align-items: stretch;
+}
+
+.solutionCard {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  border-radius: 28px;
+  border: 1px solid rgba(22, 45, 60, .09);
+  box-shadow: 0 16px 36px rgba(22, 45, 60, .055);
+}
+
+.solutionTitle {
+  margin-bottom: 12px;
+  font-size: 34px;
+  line-height: var(--lh-display);
+  letter-spacing: -.03em;
+}
+
+.solutionText {
+  margin-bottom: 0;
+}
+
+/* Thẻ lớn: Nguyên liệu pha chế */
+.solutionsHero {
+  grid-area: hero;
+  padding: 32px 32px 30px;
+  background:
+    radial-gradient(circle at 78% 18%, rgba(93, 210, 249, .27), transparent 28%),
+    linear-gradient(180deg, var(--offwhite) 0%, rgba(181, 209, 226, .20) 100%);
+}
+
+.solutionsHero::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(93, 210, 249, .10);
+  right: -70px;
+  bottom: 90px;
+}
+
+.solutionCopy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.solutionsHero .solutionTitle {
+  font-size: var(--fs-display-sm);
+  margin-bottom: 16px;
+}
+
+.solutionsHero .solutionText {
+  max-width: 420px;
+}
+
+/* Nút "Xem toàn bộ nguyên liệu", cùng kiểu nút "Khám phá giải pháp" ở đầu trang. */
+.materialsAction {
+  align-self: flex-start;
+  margin-top: 26px;
+}
+
+/* Màn hình rất hẹp (320–360px): chữ nhỏ lại chút để nút vẫn nằm trên 1 dòng. */
+@media (max-width: 360px) {
+  .materialsAction {
+    padding-inline: 18px;
+    font-size: 15px;
+  }
+}
+
+.solutionList {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  color: var(--ink-soft);
+}
+
+.solutionItem {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.solutionItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--baltic);
+}
+
+.solutionItemTitle {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--jet);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.solutionItemText {
+  display: block;
+  color: inherit;
+}
+
+.materialsList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+  margin-top: 24px;
+}
+
+.materialsList .solutionItem {
+  padding-left: 16px;
+}
+
+/* Tên nguyên liệu có link: gạch chân sẵn; rê chuột hoặc chọn bằng bàn phím thì chữ chuyển xanh Baltic đậm
+   (cùng màu chấm đầu dòng) để rõ đây là link. */
+.materialLink {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+
+.materialLink:hover,
+.materialLink:focus-visible {
+  color: var(--baltic);
+}
+
+/* Điện thoại (≤ 520px): 2 cột chỉ còn khoảng 140px mỗi cột, mô tả bị bẻ 5–6 dòng 1–3 chữ.
+   Xếp 1 cột cho dễ đọc. */
+@media (max-width: 520px) {
+  .materialsList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+
+/* Thẻ nền tối: Nghiên cứu & phát triển */
+.solutionsResearch {
+  grid-area: research;
+  padding: 30px 28px;
+  background: linear-gradient(180deg, var(--jet) 0%, #102936 100%);
+  color: #fff;
+}
+
+.solutionsResearch .solutionText {
+  color: rgba(255, 255, 255, .74);
+}
+
+/* Thẻ vàng nhạt: Xây dựng menu */
+.solutionsMenu {
+  grid-area: menu;
+  padding: 30px 28px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(215, 150, 9, .08), transparent 26%),
+    linear-gradient(180deg, #fff 0%, rgba(215, 150, 9, .075) 100%);
+}
+
+/* Thẻ ngang: Tối ưu vận hành */
+.solutionsOps {
+  grid-area: ops;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 26px 28px;
+  background: linear-gradient(180deg, #fff 0%, rgba(181, 209, 226, .15) 100%);
+}
+
+.opsTitle {
+  margin-bottom: 8px;
+}
+
+.opsText {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- DẤU ẤN (nền sáng xanh nhạt) ----------
+   Đứng ngay sau BID (nền tối) và trước Giải pháp (nền trắng), nên dùng nền sáng pha xanh
+   để 3 phần xen kẽ tối / sáng xanh / trắng, không có 2 phần tối nằm liền nhau. */
+.direction {
+  padding-block: var(--section-y-tight);
+  /* Nền phần này ngả xanh nhạt (không trắng hẳn): đầu nhạt của gradient chữ tiêu đề khu ảnh
+     đậm hơn một chút để tương phản đạt 3,25–3,5 (chữ to cần từ 3; màu chung #0090CC chỉ đạt 2,9). */
+  --brand-text-to: #0086BF;
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  color: var(--jet);
+  background:
+    radial-gradient(circle at 90% 12%, rgba(93, 210, 249, .16), transparent 26%),
+    radial-gradient(circle at 6% 88%, rgba(181, 209, 226, .30), transparent 30%),
+    linear-gradient(180deg, var(--offwhite) 0%, rgba(181, 209, 226, .30) 100%),
+    #fff;
+}
+
+.directionTitle {
+  color: var(--jet);
+}
+
+/* Khu 7 ảnh thật workshop, nằm dưới 3 thẻ, tiêu đề khu ảnh ở trên cùng (bố cục trong EvidenceGallery.js):
+   1. Ảnh tập thể rộng hết hàng.
+   2. 2 ảnh tập thể chia đôi hàng, cao bằng nhau.
+   3. Khối ảnh khách hàng và trưng bày: hội trường trên, nếm thử + bàn mứt dưới, standee dọc bên phải.
+   Khoảng cách giữa các ảnh 16px: đổi số này thì đổi cả GAP trong EvidenceGallery.js. */
+.directionPhoto {
+  margin: 0;
+}
+
+.directionGallery {
+  display: grid;
+  gap: 16px;
+}
+
+.galleryPair {
+  display: grid;
+  /* --pair-cols: cột tỉ lệ theo từng ảnh, để 2 ảnh cao bằng nhau mà không bị cắt */
+  grid-template-columns: var(--pair-cols, repeat(2, minmax(0, 1fr)));
+  align-items: start;
+  gap: 16px;
+}
+
+.galleryMoments {
+  display: grid;
+  /* --moments-cols: cột 1, 2 tỉ lệ theo ảnh nếm thử và bàn mứt; cột 3 cho standee */
+  grid-template-columns: var(--moments-cols, repeat(3, minmax(0, 1fr)));
+  gap: 16px;
+}
+
+/* Ô giữ chỗ của từng ảnh: đứng yên, quyết định vị trí và cỡ. Khung ảnh (.directionGalleryFrame) phủ kín ô
+   và là phần chuyển động khi cuộn tới (mục 4c trong "HIỆU ỨNG"). */
+.gallerySlot {
+  position: relative;
+  min-width: 0;
+}
+
+/* Ô giữ đúng tỉ lệ ảnh; --ratio (rộng / cao) đặt trong EvidenceGallery.js */
+.galleryKeepRatio {
+  aspect-ratio: var(--ratio);
+}
+
+.galleryHall {
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+
+.galleryTasting {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* Bàn mứt và standee không giữ tỉ lệ ảnh: kéo theo chiều cao hàng, ảnh tự cắt bớt mép cho vừa khung */
+.galleryJam {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.galleryStandee {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
+/* Bàn mứt: khi phải cắt mép thì giữ mép trái, để logo LerMao ở góc ảnh không bị lẹm */
+.galleryJam .frameImg {
+  object-position: left center;
+}
+
+.directionGalleryFrame {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: clip;
+  border: 1px solid rgba(22, 45, 60, .08);
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(22, 45, 60, .12);
+}
+
+/* Tiêu đề khu ảnh: 2 dòng chia sẵn trong content.js, chữ đậm 900 tô gradient xanh thương hiệu
+   (giống câu trích dẫn phần Câu chuyện, cùng cỡ chữ), căn giữa, 2 vạch xanh hai bên (mờ dần ra ngoài). */
+.directionPhotoCaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-bottom: 30px;
+  font-size: var(--fs-accent);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -.015em;
+  color: var(--jet);
+  text-align: center;
+}
+
+/* Vạch co lại trước (flex-shrink lớn) để mỗi dòng chữ luôn nằm trọn khi màn hình còn đủ rộng. */
+.directionPhotoCaption::before,
+.directionPhotoCaption::after {
+  content: "";
+  flex: 0 50 88px;
+  min-width: 24px;
+  height: 4px;
+  border-radius: 99px;
+}
+
+.directionPhotoCaption::before {
+  background: linear-gradient(90deg, rgba(93, 210, 249, 0), var(--aqua) 45%, var(--baltic));
+}
+
+.directionPhotoCaption::after {
+  background: linear-gradient(90deg, var(--baltic), var(--aqua) 55%, rgba(93, 210, 249, 0));
+}
+
+.directionPhotoCaptionText {
+  /* Là thẻ H3: bỏ cỡ chữ, độ đậm và lề mặc định của thẻ tiêu đề, giữ đúng kiểu chữ của chú thích. */
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  /* Chữ không co theo vạch (co 1px cũng làm câu gập dòng); chỉ xuống dòng khi dài hơn cả khung. */
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-width: 0;
+  /* Khi phải xuống dòng (điện thoại), chia 2 dòng dài gần bằng nhau, tránh 1 chữ lẻ cuối dòng. */
+  text-wrap: balance;
+}
+
+/* 3 thẻ nằm ngay dưới tiêu đề (khoảng cách lấy từ lề dưới .sectionHead), khu ảnh nằm dưới thẻ. */
+.directionCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* Khoảng trên lớn hơn khoảng dưới tiêu đề (30px), để tiêu đề gắn với khu ảnh chứ không gắn với 3 thẻ */
+.directionCards + .directionPhoto {
+  margin-top: 60px;
+}
+
+.directionCard {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  min-height: 190px;
+  padding: 30px 28px;
+  border-radius: 22px;
+  border: 1px solid rgba(22, 45, 60, .09);
+  background: #fff;
+  box-shadow: 0 16px 36px rgba(22, 45, 60, .06);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.directionCard::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 99px 99px;
+  background: var(--aqua);
+}
+
+.directionCard:nth-child(2)::before {
+  background: var(--gold);
+}
+
+.directionCard:nth-child(3)::before {
+  background: var(--raspberry);
+}
+
+.directionCardText {
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+/* ---------- SỰ KIỆN ĐÃ THAM GIA (nền xanh đen) ----------
+   Đứng giữa Dấu ấn (nền sáng xanh) và Giải pháp (nền trắng): nền tối để tách 2 phần và làm nổi màu ảnh sự kiện.
+   Máy tính: bài cố định là ô lớn bên trái, các sự kiện khác xếp dọc bên phải, ngăn nhau bằng vạch mảnh.
+   Thẻ không có khung: ảnh và chữ nằm thẳng trên nền. */
+.events {
+  padding-block: var(--section-y-tight);
+  color: #fff;
+  background: var(--jet);
+}
+
+.events .eyebrow {
+  color: var(--aqua);
+}
+
+.eventList {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  column-gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  min-width: 0;
+}
+
+/* Ô lớn cao bằng cả cột phải; --event-rows (số sự kiện trong cột phải) đặt trong Events.js */
+.event:first-child {
+  grid-row: 1 / span var(--event-rows, 3);
+}
+
+.event:nth-child(n + 3) {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, .14);
+}
+
+.eventCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 22px;
+}
+
+.event:first-child .eventCard {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: none;
+}
+
+.eventMedia {
+  position: relative;
+  grid-row: 1 / span 2;
+  align-self: start;
+  min-width: 0;
+  aspect-ratio: 992 / 600;
+  border-radius: 14px;
+  overflow: clip;
+  background: rgba(255, 255, 255, .06);
+}
+
+.event:first-child .eventMedia {
+  grid-row: auto;
+  margin-bottom: 22px;
+  border-radius: 20px;
+}
+
+.eventWhen {
+  margin: 0 0 6px;
+  color: var(--aqua);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.eventTitle {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+/* Ô lớn: cùng cỡ với tên thẻ và mô tả ở các phần khác (24px / 16px); ảnh lớn đã đủ làm nổi bài này */
+.event:first-child .eventTitle {
+  font-size: 24px;
+}
+
+.eventLink {
+  color: inherit;
+  text-decoration-line: none;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+  transition: color .2s ease;
+}
+
+/* Vùng bấm phủ kín cả thẻ, gồm cả ảnh */
+.eventLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.eventLink:hover,
+.eventLink:focus-visible {
+  color: var(--aqua);
+  text-decoration-line: underline;
+}
+
+/* Chọn bằng bàn phím: khung viền ôm cả thẻ thay vì ôm từng dòng chữ */
+.eventCard .eventLink:focus-visible {
+  outline: none;
+}
+
+.eventLink:focus-visible::after {
+  border-radius: 14px;
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.eventText {
+  margin: 0;
+  color: rgba(255, 255, 255, .78);
+  font-size: 15px;
+  /* Tránh 1 chữ lẻ loi ở dòng cuối */
+  text-wrap: pretty;
+  /* Mô tả lấy từ CMS dài ngắn khác nhau: cắt 3 dòng để các thẻ đều nhau */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+.event:first-child .eventText {
+  font-size: 16px;
+}
+
+/* ---------- HỆ SINH THÁI (nền xanh đậm) ----------
+   Nền xanh thương hiệu đậm để tách hẳn khỏi phần Giải pháp nền trắng ngay phía trên.
+   Khác phần BID (xanh đen ngả xám): phần này ngả sang xanh Baltic, sáng dần về góc phải dưới.
+   Chữ trắng; đoạn văn trắng 80% (độ tương phản từ 8 trở lên). Các ô trên sơ đồ giữ nền sáng, chữ tối.
+   Phần được làm gọn để trên màn hình 1920 × 1080 thấy trọn cả phần trong 1 lần nhìn (dưới thanh menu):
+   lề trên / dưới 52px (máy tính bảng 40px, điện thoại 36px), cột chữ rộng hơn, các mục sát nhau hơn. */
+.ecosystem {
+  padding-block: var(--section-y-tight);
+  color: #fff;
+  background:
+    radial-gradient(circle at 76% 46%, rgba(93, 210, 249, .20), transparent 34%),
+    radial-gradient(circle at 6% 92%, rgba(95, 183, 244, .12), transparent 26%),
+    linear-gradient(160deg, #0B2C44 0%, #0A3D63 58%, #00548F 100%);
+}
+
+.ecosystem .eyebrow {
+  color: var(--aqua);
+}
+
+.ecosystem .p {
+  color: rgba(255, 255, 255, .80);
+}
+
+.ecosystemWrap {
+  display: grid;
+  /* Cột chữ rộng hơn trước (.82fr) để mô tả các mục ít xuống dòng, phần thấp lại. */
+  grid-template-columns: .92fr 1.08fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.ecosystemTitle {
+  /* Nhỏ hơn tiêu đề các phần khác, vừa để dòng "Kết Nối Sản Phẩm" nằm trên một dòng ở cột trái. */
+  font-size: var(--fs-display-sm);
+}
+
+/* Các mục ngăn nhau bằng vạch kẻ, không cần thêm khoảng trống giữa các mục. */
+.ecoList {
+  display: grid;
+  gap: 0;
+  margin-top: 20px;
+}
+
+.ecoRow {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.ecoNumber {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--aqua);
+  color: var(--jet);
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  font-weight: 800;
+}
+
+.ecoTitle {
+  display: block;
+  margin-bottom: 4px;
+}
+
+/* Mục có link: vạch xanh ngắn bắt đầu từ chữ cái đầu tiên.
+   Rê chuột (hoặc chọn bằng bàn phím) thì vạch kéo dài hết tên mục và chữ chuyển xanh aqua (nền tối).
+   Vạch nằm sát ngay dưới đuôi các chữ p, g (cách 1px) nên không chạm chữ.
+   Link để dạng inline: khi tiêu đề xuống 2 dòng trên điện thoại, vạch nằm dưới dòng cuối. */
+.ecoLink {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.ecoLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 40%;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--aqua);
+  transition: width .35s ease, background-color .2s ease;
+}
+
+.ecoLink:hover,
+.ecoLink:focus-visible {
+  color: var(--aqua);
+}
+
+.ecoLink:hover::after,
+.ecoLink:focus-visible::after {
+  width: 100%;
+}
+
+.ecoText {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Sơ đồ quỹ đạo.
+   - 4 ô quay chậm theo chiều kim đồng hồ quanh "Gấu LerMao", tâm ô chạy trên vòng nét đứt.
+     Chữ trong ô luôn đứng thẳng. Chấm màu đi theo ô, luôn nằm phía ô hướng vào tâm.
+   - Một vòng mất 40 giây (--orbit-speed). Rê chuột vào sơ đồ thì 4 ô dừng lại để đọc.
+   - Chỉ dùng transform, rotate, opacity: card đồ họa tự chạy, máy yếu cuộn qua vẫn mượt. Đừng đổi sang
+     left/top, box-shadow động hay cos()/sin() theo biến: trình duyệt phải tính lại 60 lần mỗi giây.
+   - Khuất màn hình thì cả sơ đồ nghỉ (data-offscreen, xem PauseOffscreen.js) để đỡ tốn pin.
+   - Máy bật "giảm chuyển động" thì sơ đồ đứng yên ở khung hình đầu (ô trên, phải, dưới, trái).
+   - Sơ đồ vẽ theo khung 640 × 600px. Cột hẹp hơn 640px thì cả sơ đồ thu nhỏ theo (đơn vị --u). */
+.orbit {
+  /* Chạy hay dừng: --orbit-nodes cho 4 ô và chấm màu, --orbit-rest cho chấm xanh vòng ngoài và vòng sáng giữa. */
+  --orbit-nodes: running;
+  --orbit-rest: running;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+}
+
+.orbit:hover {
+  --orbit-nodes: paused;
+}
+
+.orbit[data-offscreen] {
+  --orbit-nodes: paused;
+  --orbit-rest: paused;
+}
+
+.orbitStage {
+  --orbit-speed: 40s;
+  /* 1 đơn vị = 1px khi cột đủ rộng 640px, nhỏ hơn khi cột hẹp. */
+  --u: min(1px, 100cqw / 640);
+  /* Bán kính đường đi của 4 ô, bằng bán kính vòng nét đứt. */
+  --orbit-r: calc(235 * var(--u));
+  position: relative;
+  width: min(640px, 100%);
+  aspect-ratio: 640 / 600;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+
+.orbitStage::before {
+  content: "";
+  position: absolute;
+  width: calc(510 * var(--u));
+  height: calc(510 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(93, 210, 249, .16) 0%, rgba(95, 183, 244, .06) 48%, transparent 73%);
+  z-index: -2;
+}
+
+.orbitRing {
+  position: absolute;
+  width: calc(2 * var(--orbit-r));
+  height: calc(2 * var(--orbit-r));
+  border-radius: 50%;
+  border: 1px dashed rgba(93, 210, 249, .42);
+  z-index: -1;
+}
+
+.orbitRing::before,
+.orbitRing::after {
+  content: "";
+  position: absolute;
+  inset: calc(24 * var(--u));
+  border-radius: 50%;
+  border: 1px solid rgba(93, 210, 249, .14);
+}
+
+.orbitRing::after {
+  inset: calc(52 * var(--u));
+  border-color: rgba(255, 255, 255, .07);
+}
+
+.orbitRunner {
+  position: absolute;
+  width: calc(2 * var(--orbit-r));
+  height: calc(2 * var(--orbit-r));
+  border-radius: 50%;
+  animation: orbitSpin 14s linear infinite var(--orbit-rest);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orbitRunner::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(-6 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 0 6px rgba(93, 210, 249, .13), 0 0 22px rgba(93, 210, 249, .70);
+}
+
+/* Vòng tròn giữa: logo Gấu LerMao trên nền trắng ngả xanh rất nhạt, viền aqua.
+   Nền trắng để logo (viền xanh đen, nền vàng, chữ đỏ) nổi rõ trên nền xanh đậm của phần.
+   Vòng sáng aqua bên ngoài "thở" nhẹ: 2 lớp bóng (nhỏ, lớn) thay nhau hiện và mờ (corePulse). */
+.orbitCore {
+  position: relative;
+  width: calc(200 * var(--u));
+  height: calc(200 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 38%, #fff 0%, #F4FBFE 62%, #E2F3FB 100%);
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(93, 210, 249, .55);
+  z-index: 4;
+}
+
+.orbitCore::before,
+.orbitCore::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: corePulse 4.5s ease-in-out infinite var(--orbit-rest);
+}
+
+.orbitCore::before {
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, .24),
+    0 0 0 12px rgba(93, 210, 249, .075),
+    0 0 0 24px rgba(93, 210, 249, .035);
+}
+
+/* Lệch nửa nhịp: lớp nhỏ mờ đi thì lớp lớn hiện lên. */
+.orbitCore::after {
+  box-shadow:
+    0 30px 64px rgba(0, 0, 0, .27),
+    0 0 0 16px rgba(93, 210, 249, .10),
+    0 0 0 32px rgba(93, 210, 249, .045);
+  animation-delay: -2.25s;
+}
+
+/* Khung logo: 90% vòng tròn (logo có sẵn khoảng trống trong suốt quanh hình nên không chạm viền). */
+.orbitLogo {
+  position: relative;
+  width: 90%;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+
+.orbitLogoImg {
+  object-fit: contain;
+}
+
+/* Ảnh logo lỗi: chữ thay thế màu xanh đậm, cỡ như tên thương hiệu cũ. */
+.orbitLogo.imageMissing {
+  font-size: max(18px, calc(24 * var(--u)));
+  line-height: 1.3;
+  font-weight: 900;
+}
+
+.orbitNode {
+  /* 4 ô chạy cùng một đường, mỗi ô đi trước ô liền trước 1/4 vòng (ô 1 bắt đầu ở trên). */
+  --orbit-delay: calc(var(--i) * var(--orbit-speed) / -4);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation: orbitTurn var(--orbit-speed) linear var(--orbit-delay) infinite var(--orbit-nodes);
+  width: calc(158 * var(--u));
+  min-height: calc(116 * var(--u));
+  border-radius: calc(24 * var(--u));
+  border: 1px solid rgba(255, 255, 255, .55);
+  /* Nền trắng dưới lớp màu nhạt của từng ô (.node1–4), để chữ tối luôn rõ trên nền xanh đậm của phần. */
+  background-color: #fff;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .22);
+  padding: calc(18 * var(--u)) calc(16 * var(--u));
+  /* Cỡ cố định (không thu theo sơ đồ) để trùng cỡ, độ đậm với nhãn nhỏ .eyebrow. */
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: .01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--jet);
+  transition: box-shadow .28s ease, border-color .28s ease;
+  z-index: 3;
+}
+
+/* Chấm nối ô với tâm: nằm trên đường từ tâm ô vào tâm sơ đồ. orbitDotTurn xoay chấm theo ô, orbitDotReach
+   đổi khoảng cách để chấm luôn cách mép ô khoảng 14px dù ô đang ở góc nào (ô ngang nên trên dưới gần, trái phải
+   xa). Khoảng cách lặp lại sau mỗi nửa vòng. */
+.orbitNode::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation:
+    orbitDotTurn var(--orbit-speed) linear var(--orbit-delay) infinite var(--orbit-nodes),
+    orbitDotReach calc(var(--orbit-speed) / 2) var(--orbit-delay) infinite var(--orbit-nodes);
+  width: calc(9 * var(--u));
+  height: calc(9 * var(--u));
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 0 calc(5 * var(--u)) rgba(93, 210, 249, .10);
+}
+
+.orbitNode:hover {
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .30);
+  border-color: var(--aqua);
+}
+
+/* Lớp màu nhạt của từng ô: chỉ đổi background-image, giữ nền trắng của .orbitNode bên dưới. */
+/* Ô 1: Workshop (bắt đầu ở trên) */
+.node1 {
+  --i: 0;
+  background-image: linear-gradient(180deg, rgba(93, 210, 249, .15), rgba(181, 209, 226, .22));
+}
+
+/* Ô 2: OEM / ODM (bắt đầu bên phải) */
+.node2 {
+  --i: 1;
+  background-image: linear-gradient(180deg, rgba(215, 150, 9, .12), rgba(215, 150, 9, .07));
+}
+
+.node2::before {
+  background: var(--gold);
+  box-shadow: 0 0 0 calc(5 * var(--u)) rgba(215, 150, 9, .10);
+}
+
+/* Ô 3: Xu hướng ngành (bắt đầu ở dưới) */
+.node3 {
+  --i: 2;
+  background-image: linear-gradient(180deg, rgba(221, 39, 70, .10), rgba(221, 39, 70, .055));
+}
+
+.node3::before {
+  background: var(--raspberry);
+  box-shadow: 0 0 0 calc(5 * var(--u)) rgba(221, 39, 70, .10);
+}
+
+/* Ô 4: Đối tác quốc tế (bắt đầu bên trái) */
+.node4 {
+  --i: 3;
+  background-image: linear-gradient(180deg, #fff, rgba(181, 209, 226, .17));
+}
+
+/* Chấm xanh trời (không dùng xanh Baltic: trùng màu nền tối của phần nên bị chìm). */
+.node4::before {
+  background: var(--cool-sky);
+  box-shadow: 0 0 0 calc(5 * var(--u)) rgba(95, 183, 244, .16);
+}
+
+/* Ô chạy trên vòng nét đứt; vòng xoay ngược cuối cùng giữ chữ luôn đứng thẳng. */
+@keyframes orbitTurn {
+  from {
+    transform: rotate(-90deg) translateX(var(--orbit-r)) rotate(90deg);
+  }
+
+  to {
+    transform: rotate(270deg) translateX(var(--orbit-r)) rotate(-270deg);
+  }
+}
+
+@keyframes orbitDotTurn {
+  from {
+    rotate: -90deg;
+  }
+
+  to {
+    rotate: 270deg;
+  }
+}
+
+/* 0%: ô ở trên hoặc dưới; 50%: ô ở trái hoặc phải; 32,38% và 67,62%: góc ô hướng vào tâm, chấm ở xa nhất. */
+@keyframes orbitDotReach {
+  0%,
+  100% {
+    transform: translateX(calc(-76.5 * var(--u)));
+  }
+
+  0%,
+  50% {
+    animation-timing-function: cubic-bezier(.33, .67, .67, 1);
+  }
+
+  32.38%,
+  67.62% {
+    transform: translateX(calc(-107.2 * var(--u)));
+    animation-timing-function: cubic-bezier(.33, 0, .67, .33);
+  }
+
+  50% {
+    transform: translateX(calc(-97.5 * var(--u)));
+  }
+}
+
+@keyframes orbitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes corePulse {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- SỨ MỆNH · TẦM NHÌN · GIÁ TRỊ ---------- */
+.mission {
+  padding-top: max(32px, calc(var(--section-y) - 32px));
+  background:
+    radial-gradient(circle at 50% 0%, rgba(93, 210, 249, .10), transparent 28%),
+    var(--bg-soft);
+}
+
+.missionHead {
+  max-width: 900px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+/* Eyebrow căn giữa, có vạch vàng hai bên */
+.mission .eyebrow {
+  justify-content: center;
+  gap: 12px;
+}
+
+.mission .eyebrow::before,
+.mission .eyebrow::after {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--gold);
+  flex: 0 0 28px;
+}
+
+.missionTitle {
+  margin: 0 auto 18px;
+  max-width: 760px;
+  color: var(--jet);
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-display);
+  letter-spacing: -.04em;
+}
+
+.missionAccent {
+  color: var(--baltic);
+  font-size: 1.09em;
+  font-weight: 900;
+}
+
+.missionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.missionCard {
+  border-radius: 24px;
+  border: 1px solid rgba(0, 90, 159, .09);
+  overflow: clip;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: rgba(181, 209, 226, .34);
+  box-shadow: 0 14px 30px rgba(22, 45, 60, .045);
+}
+
+.missionImageWrap {
+  position: relative;
+  height: 470px;
+  overflow: clip;
+  min-width: 0;
+}
+
+/* Ảnh 3 thẻ là ảnh đứng. Trên máy tính bảng (641–980px, thẻ ngang) và điện thoại (khung vuông)
+   ảnh bị cắt bớt trên/dưới: lấy điểm cắt lệch lên trên (15%) để mũ và mặt gấu không bị mất.
+   Ở máy tính khung gần khổ ảnh nên gần như không đổi.
+   Viết 2 class để thắng .frameImg (khai báo sau, mặc định cắt giữa). */
+.missionImageWrap .missionImg {
+  object-position: center 15%;
+}
+
+.missionBody {
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  background: rgba(181, 209, 226, .34);
+  color: var(--jet);
+}
+
+.missionCardTitle {
+  margin: 0;
+  font-size: 24px;
+  line-height: var(--lh-heading);
+  color: var(--jet);
+}
+
+/* Nền phần chữ xanh nhạt 2 lớp (thẻ + phần chữ) nên đậm hơn nền trắng: màu chữ xám mặc định (--ink-soft)
+   chỉ đạt độ tương phản 4,2. Dùng Jet 80% cho đạt trên 6 (chữ nhỏ cần 4,5). */
+.missionCardText {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(22, 45, 60, .8);
+}
+
+/* ---------- KÊU GỌI HÀNH ĐỘNG ---------- */
+.ctaWrap {
+  padding: max(20px, calc(var(--section-y) - 48px)) 0 var(--section-y);
+  background: #fff;
+}
+
+.ctaBox {
+  position: relative;
+  overflow: clip;
+  min-width: 0;
+  border-radius: 36px;
+  padding: 46px 70px 44px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(255, 255, 255, .28), transparent 24%),
+    linear-gradient(135deg, var(--aqua) 0%, var(--aqua) 72%, var(--cool-sky) 135%);
+  box-shadow: 0 22px 54px rgba(0, 90, 159, .10);
+}
+
+.ctaBox::before {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  right: -70px;
+  top: -70px;
+  background: rgba(255, 255, 255, .30);
+}
+
+.ctaBox::after {
+  content: "";
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  right: 130px;
+  bottom: -85px;
+  background: rgba(221, 39, 70, .18);
+}
+
+.ctaContent {
+  max-width: 760px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Nhãn nhỏ trên nền aqua: màu Jet cho dễ đọc (Baltic chỉ đạt 4,1). */
+.ctaBox .eyebrow {
+  color: var(--jet);
+}
+
+.ctaTitle {
+  margin-bottom: 16px;
+  color: var(--jet);
+}
+
+.ctaText {
+  color: rgba(22, 45, 60, .86);
+  font-size: 19px;
+  margin-bottom: 0;
+}
+
+.ctaActions {
+  margin-top: 24px;
+}
+
+/* ---------- FOOTER (chỉ dùng khi chạy độc lập) ---------- */
+.footer {
+  background: var(--jet);
+  color: #fff;
+  padding: 34px 0;
+  border-top: 1px solid rgba(93, 210, 249, .08);
+}
+
+.footerInner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footerText {
+  color: inherit;
+  font-size: 14px;
+  margin: 10px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.footerLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.footerLink:hover {
+  color: var(--aqua);
+}
+
+/* ---------- ẢNH ---------- */
+.frameImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Khi ảnh lỗi: hiện chữ thay thế ở giữa khung */
+.imageMissing {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  color: var(--baltic);
+  text-align: center;
+  font-weight: 800;
+}
+
+.imageMissing > span {
+  max-width: 85%;
+}
+
+/* ---------- MÁY TÍNH NHỎ (981–1199px, ví dụ iPad ngang, laptop 1024px) ---------- */
+@media (max-width: 1199px) {
+  /* Thang cỡ chữ tiêu đề (xem đầu file). Máy tính bảng và điện thoại đổi tiếp ở dưới. */
+  .page {
+    --fs-display-xl: 52px;
+    --fs-display: 44px;
+    --fs-display-sm: 38px;
+    --fs-accent: 32px;
+  }
+}
+
+/* 5 bước BID và 3 thẻ Dấu ấn đứng cùng hàng nên rất hẹp: tiêu đề nhỏ lại để không gập thêm dòng. */
+@media (min-width: 981px) and (max-width: 1199px) {
+  /* 5 thẻ BID: bớt lề hai bên và khe giữa các thẻ để chữ có chỗ, mô tả gập ít dòng nên thẻ thấp, đáy không trống */
+  .rdShell {
+    padding-inline: 20px;
+  }
+
+  .rdNote {
+    margin-left: 20px;
+  }
+
+  .timeline {
+    gap: 10px;
+  }
+
+  .step {
+    padding-inline: 12px;
+  }
+
+  .stepTitle {
+    font-size: 17px;
+  }
+
+  /* "Xây Dựng Menu & Concept" nằm trên 1 dòng */
+  .solutionTitle {
+    font-size: 32px;
+  }
+
+  .directionCardTitle {
+    font-size: 20px;
+  }
+
+  /* Sự kiện: cột phải rộng hơn, ảnh nhỏ lại, để chữ ít dòng và 2 cột cao gần bằng nhau */
+  .eventList {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: 32px;
+  }
+
+  .eventCard {
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+
+  .eventTitle {
+    font-size: 17px;
+  }
+
+  .event:first-child .eventTitle {
+    font-size: 22px;
+  }
+}
+
+/* ---------- MÀN HÌNH VỪA (≤ 980px) ---------- */
+@media (max-width: 980px) {
+  /* Khoảng cách các phần và thang cỡ chữ tiêu đề trên máy tính bảng (xem đầu file) */
+  .page {
+    --section-y: 60px;
+    --fs-display-xl: 40px;
+    --fs-display: 36px;
+    --fs-display-sm: 36px;
+    --fs-accent: 30px;
+  }
+
+  .navLinks,
+  .navCta {
+    display: none;
+  }
+
+  .mobileNav {
+    display: block;
+    position: relative;
+  }
+
+  .heroGrid,
+  .storyGrid,
+  .ecosystemWrap {
+    grid-template-columns: 1fr;
+  }
+
+  .heroVisual {
+    min-height: 460px;
+  }
+
+  .solutionsLayout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "research"
+      "menu"
+      "ops";
+  }
+
+  .missionGrid,
+  .directionCards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sự kiện: ô lớn nằm trên, các sự kiện sau xếp dọc bên dưới */
+  .eventList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .event:first-child {
+    grid-row: auto;
+  }
+
+  .event:nth-child(n + 2) {
+    margin-top: 26px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, .14);
+  }
+
+  .eventCard {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .rdShell {
+    padding: 42px 28px 30px;
+  }
+
+  .rdHead {
+    margin-bottom: 36px;
+  }
+
+  .rdNote {
+    margin-left: 28px;
+  }
+
+  .timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .orbit {
+    order: 2;
+  }
+
+  /* Dải con số: ô hẹp lại, bớt lề trong để nhãn dài không gập quá 2 dòng */
+  .stat {
+    padding: 24px 12px 22px;
+  }
+
+  /* Hành trình: xếp chồng từ 1179px trở xuống, xem mục "HÀNH TRÌNH XẾP CHỒNG". */
+}
+
+/* ---------- THẺ TẦM NHÌN / SỨ MỆNH / GIÁ TRỊ trên máy tính bảng (641–980px) ----------
+   3 thẻ xếp chồng mà ảnh cao 470px thì cả phần dài gần 2.200px. Đổi thành thẻ ngang:
+   ảnh bên trái (44%, cao ít nhất 300px), chữ bên phải căn giữa theo chiều dọc. Cả phần còn khoảng 1.200px. */
+@media (min-width: 641px) and (max-width: 980px) {
+  .missionCard {
+    flex-direction: row;
+    min-height: 0;
+  }
+
+  .missionImageWrap {
+    flex: none;
+    width: 44%;
+    height: auto;
+    min-height: 300px;
+  }
+
+  .missionBody {
+    justify-content: center;
+    padding: 28px 30px;
+  }
+}
+
+/* ---------- TIÊU ĐỀ KHU ẢNH DẤU ẤN (≤ 640px, điện thoại) ----------
+   Chữ đã chia 2 dòng nên máy tính bảng vẫn đủ chỗ cho 2 vạch hai bên.
+   Trên điện thoại không còn chỗ: thay 2 vạch hai bên bằng 1 vạch ngắn căn giữa phía trên chữ. */
+@media (max-width: 640px) {
+  .directionPhotoCaption {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .directionPhotoCaption::before {
+    flex: none;
+    width: 56px;
+    background: linear-gradient(90deg, rgba(93, 210, 249, 0), var(--aqua) 30%, var(--baltic) 50%, var(--aqua) 70%, rgba(93, 210, 249, 0));
+  }
+
+  .directionPhotoCaption::after {
+    display: none;
+  }
+}
+
+/* ---------- DẢI CON SỐ 2 × 2 (≤ 780px) ----------
+   Dưới 780px, 4 ô một hàng quá hẹp: nhãn dài nhất ("Sản Phẩm Nguyên Liệu Pha Chế") gập 3 dòng. */
+@media (max-width: 780px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 36px;
+    border-radius: 20px;
+  }
+
+  .stat:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .stat:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+
+  /* Khu ảnh Dấu ấn: 2 ảnh tập thể trên sân khấu xếp chồng, mỗi ảnh rộng hết khung để mặt người không quá nhỏ.
+     Đổi mốc 780px thì đổi cả PAIR_STACK trong EvidenceGallery.js. */
+  .galleryPair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- ĐIỆN THOẠI (≤ 640px) ---------- */
+@media (max-width: 640px) {
+  .container {
+    width: min(calc(100% - 28px), var(--container));
+  }
+
+  .stat {
+    padding: 20px 12px 18px;
+  }
+
+  .statLabel {
+    font-size: 14px;
+  }
+
+  /* Hành trình trên điện thoại: xem mục "HÀNH TRÌNH XẾP CHỒNG". */
+
+  /* Khu ảnh Dấu ấn: ảnh hội trường rộng hết khung; nếm thử và bàn mứt xếp chồng bên trái, standee dọc bên phải.
+     Đổi mốc 640px thì đổi cả PHONE trong EvidenceGallery.js. */
+  .directionGallery,
+  .galleryPair,
+  .galleryMoments {
+    gap: 10px;
+  }
+
+  .galleryMoments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .galleryHall {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .galleryTasting {
+    grid-column: 1;
+    grid-row: 2;
+    aspect-ratio: 5 / 4;
+  }
+
+  .galleryJam {
+    grid-column: 1;
+    grid-row: 3;
+    aspect-ratio: 5 / 4;
+  }
+
+  .galleryStandee {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+
+  .directionGalleryFrame {
+    border-radius: 16px;
+  }
+
+  .directionCards + .directionPhoto {
+    margin-top: 44px;
+  }
+
+  /* Tiêu đề khu ảnh trên điện thoại: giữ đúng 2 dòng, chữ to nhất mà dòng dài hơn
+     ("Hình Ảnh Thực Tế Đội Ngũ LerMao", rộng khoảng 16,8 lần cỡ chữ) vẫn vừa khung:
+     cỡ chữ = (bề rộng màn hình − 44px) / 16,9 → 320px: 16,3px · 375px: 19,6px · 430px trở lên: 22,8–23px. */
+  .directionPhotoCaption {
+    margin-bottom: 20px;
+    font-size: clamp(16px, calc((100vw - 44px) / 16.9), 23px);
+  }
+
+  .nav {
+    min-height: 66px;
+  }
+
+  .brandName {
+    font-size: 17px;
+  }
+
+  .breadcrumbInner {
+    min-height: 44px;
+    font-size: 12px;
+    gap: 7px;
+  }
+
+  /* Khoảng cách các phần và thang cỡ chữ tiêu đề trên điện thoại (xem đầu file).
+     Màn hình hẹp dưới 362px: tiêu đề và dải con số nhỏ theo màn hình (9,4vw, ở 320px còn 30px)
+     để "Xu Hướng Pha Chế", "40.000+", "Phát Triển Menu" không gập dòng hay lấn lề khung.
+     Câu trích cũng co theo màn hình, nhỏ nhất 21px để dòng "Vận Hành Xứng Tầm.”" vẫn nằm trên 1 dòng ở 320px. */
+  .page {
+    --section-y: 48px;
+    --fs-display-xl: 38px;
+    --fs-display: min(34px, 9.4vw);
+    --fs-display-sm: min(34px, 9.4vw);
+    --fs-accent: clamp(21px, 6.4vw, 32px);
+  }
+
+  .heroGrid {
+    gap: 34px;
+  }
+
+  .heroVisual {
+    min-height: 0;
+  }
+
+  .visualStage {
+    max-width: 390px;
+    border-radius: 28px;
+  }
+
+  .storyVisual {
+    padding: 14px;
+    min-height: auto;
+  }
+
+  .storyVisualFrame {
+    height: 330px;
+    min-height: 0;
+    margin-top: 32px;
+  }
+
+  .differenceGrid,
+  .storyPillars,
+  .timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .rdShell {
+    padding: 34px 18px 22px;
+    border-radius: 26px;
+  }
+
+  .rdHead {
+    margin-bottom: 28px;
+  }
+
+  /* Ghi chú gập nhiều dòng: bo góc vừa phải thay vì dạng viên thuốc */
+  .rdNote {
+    align-items: flex-start;
+    margin: 18px 0 0;
+    border-radius: 18px;
+    padding: 10px 14px 10px 10px;
+  }
+
+  .solutionsHero {
+    padding: 26px 22px 30px;
+  }
+
+  /* Cùng cỡ tiêu đề phần (34px), nhỏ theo màn hình dưới 362px để "Xây Dựng Menu" không lấn lề. */
+  .solutionTitle {
+    font-size: var(--fs-display);
+  }
+
+  .solutionsResearch,
+  .solutionsMenu {
+    padding: 24px 22px;
+  }
+
+  .solutionsOps {
+    padding: 22px 20px;
+  }
+
+  /* Sự kiện: ô lớn giữ ảnh rộng hết khung; các sự kiện sau có ảnh nhỏ cạnh ngày và tiêu đề, mô tả nằm dưới */
+  .event:nth-child(n + 2) {
+    margin-top: 22px;
+    padding-top: 22px;
+  }
+
+  .event:nth-child(n + 2) .eventCard {
+    grid-template-columns: 42% minmax(0, 1fr);
+    column-gap: 14px;
+  }
+
+  .event:nth-child(n + 2) .eventMedia {
+    grid-row: auto;
+  }
+
+  .event:nth-child(n + 2) .eventTitle {
+    margin-bottom: 0;
+    font-size: 17px;
+  }
+
+  .event:nth-child(n + 2) .eventText {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+  }
+
+  .event:first-child .eventMedia {
+    margin-bottom: 18px;
+    border-radius: 16px;
+  }
+
+  .event:first-child .eventTitle {
+    font-size: 20px;
+  }
+
+  .missionCard {
+    min-height: auto;
+  }
+
+  /* Khung ảnh vuông (trước là khung đứng 67 : 100): vẫn thấy trọn gấu và bục đứng,
+     cả phần ngắn đi khoảng 490px ở màn hình 375px. */
+  .missionImageWrap {
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .missionImg {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .missionBody {
+    padding-top: 16px;
+  }
+
+  .ctaBox {
+    padding: 34px 24px 32px;
+    border-radius: 26px;
+  }
+
+  .orbit {
+    display: none;
+  }
+}
+
+/* =========================================================
+   HIỆU ỨNG
+   Phần lớn là CSS: hiện dần khi mở trang và khi cuộn, thanh tiến độ đọc, chuỗi trân châu cột mốc tự kéo dài
+   (hạt nảy), thẻ nhích lên khi rê chuột, ảnh Câu chuyện mờ dần khi cuộn qua.
+   Ba hiệu ứng cần ít JavaScript nằm ở file riêng: con số tự đếm (CountUp.js), menu tự sáng mục
+   đang đọc (useActiveSection.js, NavLinks.js), ảnh Câu chuyện và thẻ Cột mốc bay vào, khu ảnh Dấu ấn
+   và thẻ Sự kiện hiện dần (FlyIn.js, mục 4b và 4c).
+   - Chỉ đổi opacity, translate, rotate, scale (riêng chuỗi trân châu dùng clip-path): trình duyệt xử lý
+     trên card đồ họa, không tính lại bố cục, nên không làm giật trang, không làm xô lệch bố cục (CLS).
+   - Không cho phần tử ở màn hình đầu mờ dần từ trong suốt (xem mục 1), để không làm chậm LCP.
+   - Dùng translate / scale riêng (không dùng transform) để không đè hiệu ứng rê chuột sẵn có
+     (ví dụ các bước BID nhích lên khi rê chuột dùng transform).
+   - Người bật "giảm chuyển động" trên máy: không có hiệu ứng nào (cả khối nằm trong no-preference).
+   - Cả file dùng overflow: clip (không dùng overflow: hidden): hidden biến khung thành một vùng cuộn
+     riêng, hiệu ứng khi cuộn sẽ bám vào khung đó (không bao giờ cuộn) nên không chạy. clip cắt gọn
+     y như hidden, kể cả bo góc. Thêm khung mới cần cắt thì cũng dùng overflow: clip,
+     kèm min-width: 0 (khác hidden, clip không cho ô lưới / ô flex tự co nhỏ hơn chữ bên trong,
+     nên thiếu dòng này thì trên màn hình hẹp thẻ bị đẩy tràn ra ngoài khung), và thêm tên khung vào
+     mục "TRÌNH DUYỆT CŨ" cuối file.
+   ========================================================= */
+
+/* 1. Khi mở trang (chạy 1 lần, theo thời gian):
+      chữ phần đầu trượt nhẹ từ dưới lên, ảnh đầu trang thu nhẹ về đúng cỡ (zoom out),
+      4 ô con số hiện lần lượt.
+      Chữ phần đầu và ảnh đầu trang KHÔNG mờ dần (không đổi opacity): trên điện thoại đoạn mở đầu là
+      phần tử lớn nhất màn hình đầu, nếu cho hiện dần từ trong suốt thì Google tính nội dung chính (LCP)
+      hiện muộn thêm khoảng 1,8 giây (đo 22/12/2026, mạng 4G chậm). Ô con số nằm dưới, vẫn hiện dần được. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .heroCopy > * {
+    animation: lmSlideUp .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .stat {
+    animation: lmRise .7s cubic-bezier(.2, .7, .2, 1) both;
+  }
+
+  .heroCopy > :nth-child(2) { animation-delay: .08s; }
+  .heroCopy > :nth-child(3) { animation-delay: .16s; }
+  .heroCopy > :nth-child(4) { animation-delay: .24s; }
+
+  .stat { animation-delay: .3s; }
+  .stat:nth-child(2) { animation-delay: .38s; }
+  .stat:nth-child(3) { animation-delay: .46s; }
+  .stat:nth-child(4) { animation-delay: .54s; }
+
+  .heroImageFrame img {
+    animation: lmSettle 1.6s cubic-bezier(.2, .7, .2, 1) both;
+  }
+}
+
+@keyframes lmRise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+/* Như lmRise nhưng không mờ: chỉ trượt lên (dùng cho chữ phần đầu, xem lý do ở mục 1). */
+@keyframes lmSlideUp {
+  from {
+    translate: 0 18px;
+  }
+}
+
+@keyframes lmSettle {
+  from {
+    scale: 1.08;
+  }
+}
+
+/* 2. Khi cuộn (theo vị trí cuộn, trình duyệt tự chạy, không cần JavaScript):
+      - Tiêu đề, đoạn dẫn: hiện dần + trồi lên (fade in).
+      - Thẻ, khung: hiện dần + phóng từ 94% lên đủ cỡ (zoom in).
+      - Ảnh trong khung: thu từ 112% về đủ cỡ khi khung đi vào màn hình (zoom out).
+      - Ảnh đầu trang: mờ dần và thu nhỏ khi cuộn qua (fade out).
+      Mỗi phần tử hiện xong khi mép trên của nó đã vào màn hình khoảng 160–200px, nên khi đọc tới
+      thì đã hiện đủ. Cuộn ngược lên thì hiệu ứng chạy ngược lại.
+      Trình duyệt chưa hỗ trợ (bỏ qua cả khối @supports) thì trang hiện bình thường, không hiệu ứng. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .sectionHead,
+    .rdHead,
+    .missionHead,
+    .statementTitle,
+    .statementLead,
+    .storyCopy > *,
+    .ecosystemWrap > div:first-child > :not(.ecoList),
+    .ecoRow,
+    .rdNote,
+    .directionPhotoCaption {
+      animation-name: lmFadeUp;
+      animation-timing-function: cubic-bezier(.25, .7, .3, 1);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 180px;
+    }
+
+    /* Ảnh Câu chuyện, thẻ Cột mốc, khu ảnh Dấu ấn và thẻ Sự kiện có hiệu ứng riêng, chạy theo thời gian:
+       xem mục 4b, 4c và 6 bên dưới. */
+    .differenceCard,
+    .step,
+    .solutionCard,
+    .directionCard,
+    .missionCard,
+    .orbit,
+    .ctaBox {
+      animation-name: lmZoomIn;
+      animation-timing-function: cubic-bezier(.25, .7, .3, 1);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 200px;
+    }
+
+    .missionImageWrap img {
+      animation-name: lmZoomOut;
+      animation-timing-function: cubic-bezier(.25, .7, .3, 1);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+
+    .visualStage {
+      animation-name: lmFadeOut;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+
+  /* Thẻ đứng cạnh nhau trên 1 hàng (máy tính): hiện lần lượt từ trái sang phải. */
+  @media screen and (min-width: 981px) and (prefers-reduced-motion: no-preference) {
+    .differenceCard:nth-child(2),
+    .step:nth-child(2),
+    .solutionCard:nth-child(2),
+    .directionCard:nth-child(2),
+    .missionCard:nth-child(2) {
+      animation-range: entry 50px entry 250px;
+    }
+
+    .step:nth-child(3),
+    .solutionCard:nth-child(3),
+    .directionCard:nth-child(3),
+    .missionCard:nth-child(3) {
+      animation-range: entry 100px entry 300px;
+    }
+
+    .step:nth-child(4),
+    .solutionCard:nth-child(4) {
+      animation-range: entry 150px entry 350px;
+    }
+
+    .step:nth-child(5) {
+      animation-range: entry 200px entry 400px;
+    }
+  }
+}
+
+@keyframes lmFadeUp {
+  from {
+    opacity: 0;
+    translate: 0 32px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes lmZoomIn {
+  from {
+    opacity: 0;
+    scale: .94;
+  }
+
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes lmZoomOut {
+  from {
+    scale: 1.12;
+  }
+
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes lmFadeOut {
+  to {
+    opacity: .3;
+    scale: .94;
+  }
+}
+
+/* 3. Thanh tiến độ đọc: vạch mỏng 3px ngay dưới menu, dài dần từ trái sang phải theo vị trí cuộn
+      của cả trang (đầu trang: trống, cuối trang: hết chiều ngang). Chỉ CSS.
+      Vẫn hiện khi máy bật "giảm chuyển động": thanh chỉ đi theo tay người cuộn, không tự chuyển động.
+      Trình duyệt chưa hỗ trợ thì không có thanh, trang vẫn bình thường.
+      Khi gắn vào site thật (bỏ header riêng của trang): chuyển khối này sang header chung của site. */
+@supports (animation-timeline: scroll()) {
+  @media screen {
+    .siteHeader::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--aqua), var(--cool-sky) 55%, var(--baltic));
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: lmProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Menu thả xuống trên điện thoại nằm đè lên thanh, không bị thanh cắt ngang. */
+    .mobileNavMenu {
+      z-index: 2;
+    }
+  }
+}
+
+@keyframes lmProgress {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+/* 4. Phần Cột mốc: chuỗi trân châu tự kéo dài, tới hạt nào thì hạt đó nảy lên, sợi dây thả xuống. Chỉ CSS.
+      - Máy tính (từ 1180px, 5 thẻ cùng hàng): chạy MỘT MẠCH theo thời gian, cùng lúc với thẻ bay vào (mục 4b),
+        do FlyIn.js báo (data-fly ở cả dải và ở từng cột mốc). Không bám theo tay cuộn: lăn chuột từng nấc
+        thì chuỗi đứng lại giữa các nấc.
+        Chuỗi chạy đều trong 1 giây và chạm hạt 1–5 ở 11%, 30%, 49%, 67%, 86% chiều dài, nên --lm-pearl-delay
+        của từng hạt đúng bằng các mốc đó. Đổi bố cục cột thì tính lại các mốc này.
+      - Xếp chồng (dưới 1180px): chuỗi dọc đi theo tay cuộn (cuộn ngược thì chạy ngược), vì các thẻ tới lượt
+        ở những lúc khác nhau. Đầu chuỗi luôn nằm ở 85% chiều cao màn hình (15vh trên mép dưới).
+        Mỗi cột mốc chạy theo vị trí của chính nó (--lm-step); hạt nằm giữa thẻ, nên mốc là 50% chiều
+        cao thẻ + 15vh: hạt nảy lên đúng lúc đầu chuỗi chạm tới, rồi dây ngang nối hạt với thẻ.
+        entry-crossing của chuỗi: từ lúc mép trên chuỗi chạm mép dưới màn hình tới lúc mép dưới chuỗi
+        chạm mép dưới màn hình; cộng thêm 15vh ở cả 2 đầu. */
+@media screen and (min-width: 1180px) and (prefers-reduced-motion: no-preference) {
+  /* Chuỗi lộ dần (cắt bớt phần chưa tới), không kéo giãn: kéo giãn thì các chấm tròn bị ép dẹt. */
+  :root[data-fly-ready] .journeyTrack:not([data-fly-in])::before {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  :root[data-fly-ready] .journeyTrack[data-fly-in]::before {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1s linear;
+  }
+
+  /* Hạt phồng quá cỡ một chút rồi về đúng cỡ. */
+  :root[data-fly-ready] .milestone:not([data-fly-in]) .milestonePearl {
+    opacity: 0;
+    scale: .2;
+  }
+
+  :root[data-fly-ready] .milestone[data-fly-in] .milestonePearl {
+    transition:
+      opacity .12s linear var(--lm-pearl-delay),
+      scale .45s cubic-bezier(.34, 1.56, .64, 1) var(--lm-pearl-delay);
+  }
+
+  .milestonePearl::after {
+    transform-origin: 50% 0;
+  }
+
+  :root[data-fly-ready] .milestone:not([data-fly-in]) .milestonePearl::after {
+    scale: 1 0;
+  }
+
+  :root[data-fly-ready] .milestone[data-fly-in] .milestonePearl::after {
+    transition: scale .25s ease-out calc(var(--lm-pearl-delay) + .15s);
+  }
+
+  .milestone:nth-child(1) { --lm-pearl-delay: .11s; }
+  .milestone:nth-child(2) { --lm-pearl-delay: .3s; }
+  .milestone:nth-child(3) { --lm-pearl-delay: .49s; }
+  .milestone:nth-child(4) { --lm-pearl-delay: .67s; }
+  .milestone:nth-child(5) { --lm-pearl-delay: .86s; }
+}
+
+@supports (animation-timeline: view()) {
+  @media screen and (max-width: 1179px) and (prefers-reduced-motion: no-preference) {
+    .journeyTrack::before {
+      animation: lmRevealY linear both;
+      animation-timeline: view();
+      animation-range: entry-crossing 15vh entry-crossing calc(100% + 15vh);
+    }
+
+    .milestone {
+      view-timeline: --lm-step block;
+    }
+
+    .milestonePearl,
+    .milestonePearl::after {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --lm-step;
+    }
+
+    .milestonePearl {
+      animation-name: lmPearlPop;
+      animation-range: entry calc(50% + 15vh - 24px) entry calc(50% + 15vh + 36px);
+    }
+
+    .milestonePearl::after {
+      transform-origin: 0 50%;
+      animation-name: lmDrawX;
+      animation-range: entry calc(50% + 15vh + 10px) entry calc(50% + 15vh + 60px);
+    }
+  }
+}
+
+/* 4b. BAY VÀO: thẻ Cột mốc và ảnh Câu chuyện bay từ ngoài mép màn hình vào, nghiêng như đang bay,
+       chậm dần rồi đứng thẳng tại chỗ. Ảnh bên trong cùng lúc thu từ 120% về đủ cỡ (zoom out).
+       - Chạy THEO THỜI GIAN (transition), không theo tay cuộn: cuộn tới là bay trọn một mạch, mượt đều
+         dù người xem lăn chuột từng nấc, cuộn nhanh hay dừng giữa chừng.
+       - Khi nào bay do FlyIn.js báo: khung chứa (phần tử có data-fly) có mép trên lên quá 80% chiều
+         cao màn hình thì được gắn data-fly-in. Khung khuất hẳn dưới mép dưới màn hình (cuộn ngược lên)
+         thì bỏ data-fly-in, lần sau cuộn xuống lại bay vào.
+       - Chỉ khi trang có data-fly-ready (FlyIn.js đã chạy) thẻ mới nằm ngoài màn hình chờ bay. Không
+         có JavaScript, trang chưa tải xong, máy bật "giảm chuyển động": thẻ, ảnh đứng yên tại chỗ.
+       - transition chỉ khai báo ở trạng thái "đã tới lượt": lúc chờ (và lúc bỏ data-fly-in) thẻ nhảy
+         thẳng ra ngoài màn hình, không ai thấy; chỉ đoạn bay vào là có chuyển động.
+       - Chậm dần đều (ease-out), không vượt quá chỗ: thẻ không bao giờ chạm thẻ bên cạnh.
+       - Lệch 55vw, thẻ bên phải 65vw (máy tính: đủ để cả thẻ / khung ảnh khuất ngoài mép); ảnh Câu chuyện dưới 981px và
+         thẻ xếp chồng dưới 1180px rộng gần hết màn hình nên lệch 100vw. Phần Câu chuyện và Cột mốc cắt
+         gọn phần thò ra (overflow: clip), trang không bị kéo ngang.
+       - Dùng translate / rotate / scale riêng (không dùng transform), không đè bố cục, không đè hiệu
+         ứng mờ dần khi cuộn qua của ảnh Câu chuyện (opacity, scale trên khung, mục 6). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .storyVisual,
+  .milestoneCard,
+  .gallerySlot,
+  .event {
+    --lm-fly-ease: cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* Ảnh Câu chuyện: từ mép trái, nghiêng 4°. */
+  :root[data-fly-ready] .storyGrid:not([data-fly-in]) .storyVisual {
+    translate: -55vw 0;
+    rotate: -4deg;
+  }
+
+  :root[data-fly-ready] .storyGrid:not([data-fly-in]) .storyVisualFrame img {
+    scale: 1.2;
+  }
+
+  :root[data-fly-ready] .storyGrid[data-fly-in] .storyVisual {
+    transition:
+      translate 1.2s var(--lm-fly-ease),
+      rotate 1.2s var(--lm-fly-ease);
+  }
+
+  :root[data-fly-ready] .storyGrid[data-fly-in] .storyVisualFrame img {
+    transition: scale 1.8s var(--lm-fly-ease);
+  }
+
+  /* Thẻ Cột mốc trên máy tính: 2023, 2024 từ mép trái; 2025, 2026, 2027 từ mép phải; nghiêng 7°.
+     Bên phải lệch 65vw vì thẻ 2025 nằm chính giữa hàng, 55vw thì còn ló mép thẻ. */
+  :root[data-fly-ready] .milestone:not([data-fly-in]) .milestoneCard {
+    translate: -55vw 0;
+    rotate: -7deg;
+  }
+
+  :root[data-fly-ready] .milestone:nth-child(n + 3):not([data-fly-in]) .milestoneCard {
+    translate: 65vw 0;
+    rotate: 7deg;
+  }
+
+  :root[data-fly-ready] .milestone:not([data-fly-in]) .milestoneImageFrame img {
+    scale: 1.2;
+  }
+
+  :root[data-fly-ready] .milestone[data-fly-in] .milestoneCard {
+    transition:
+      translate 1.1s var(--lm-fly-ease),
+      rotate 1.1s var(--lm-fly-ease);
+  }
+
+  :root[data-fly-ready] .milestone[data-fly-in] .milestoneImageFrame img {
+    transition: scale 1.6s var(--lm-fly-ease);
+  }
+
+  /* 5 thẻ cùng hàng tới lượt cùng lúc: thẻ phía trong (2024, 2025) đi trước, mỗi thẻ phía ngoài (2023;
+     2026 rồi 2027) theo sau 0,15 giây, nên 2 thẻ cùng bên luôn cách nhau ít nhất bằng khe giữa 2 thẻ. */
+  :root[data-fly-ready] .milestone:nth-child(1)[data-fly-in] .milestoneCard,
+  :root[data-fly-ready] .milestone:nth-child(4)[data-fly-in] .milestoneCard {
+    transition-delay: .15s;
+  }
+
+  :root[data-fly-ready] .milestone:nth-child(5)[data-fly-in] .milestoneCard {
+    transition-delay: .3s;
+  }
+}
+
+/* Thẻ xếp chồng (dưới 1180px): thẻ nào cũng bay từ mép phải vào, mỗi thẻ tới lượt riêng khi cuộn
+   tới nó, không cần đi trước đi sau. */
+@media screen and (max-width: 1179px) and (prefers-reduced-motion: no-preference) {
+  :root[data-fly-ready] .milestone:nth-child(n):not([data-fly-in]) .milestoneCard {
+    translate: 100vw 0;
+    rotate: 7deg;
+  }
+
+  :root[data-fly-ready] .milestone:nth-child(n)[data-fly-in] .milestoneCard {
+    transition-delay: 0s;
+  }
+}
+
+@media screen and (max-width: 980px) and (prefers-reduced-motion: no-preference) {
+  :root[data-fly-ready] .storyGrid:not([data-fly-in]) .storyVisual {
+    translate: -100vw 0;
+  }
+}
+
+/* 4c. HIỆN DẦN TRỒI LÊN: 7 ảnh thật phần Dấu ấn và các thẻ phần Sự kiện. Cuộn tới đâu thì ảnh, thẻ ở đó
+       mờ dần hiện ra, trồi lên 24px, ảnh bên trong thu từ 108% về đủ cỡ, chạy một mạch rồi đứng yên.
+       - Chạy theo thời gian, cùng cơ chế với mục 4b (FlyIn.js, data-fly, data-fly-in). Trước đây bám theo
+         tay cuộn: lăn chuột từng nấc thì ảnh giật từng nấc.
+       - data-fly nằm ở ô giữ chỗ (.gallerySlot, .event: đứng yên), chuyển động nằm ở khung ảnh, thẻ bên trong ô.
+       - 2 ảnh, 2 thẻ cùng hàng: cái sau chậm hơn 0,12 giây (--lm-fly-delay). */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .galleryPair > .gallerySlot:nth-child(2),
+  .galleryJam,
+  .galleryStandee,
+  .event:nth-child(2) {
+    --lm-fly-delay: .12s;
+  }
+
+  :root[data-fly-ready] .gallerySlot:not([data-fly-in]) .directionGalleryFrame,
+  :root[data-fly-ready] .event:not([data-fly-in]) .eventCard {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  :root[data-fly-ready] .gallerySlot:not([data-fly-in]) img,
+  :root[data-fly-ready] .event:not([data-fly-in]) img {
+    scale: 1.08;
+  }
+
+  :root[data-fly-ready] .gallerySlot[data-fly-in] .directionGalleryFrame,
+  :root[data-fly-ready] .event[data-fly-in] .eventCard {
+    transition:
+      opacity .6s ease-out var(--lm-fly-delay, 0s),
+      translate .9s var(--lm-fly-ease) var(--lm-fly-delay, 0s);
+  }
+
+  :root[data-fly-ready] .gallerySlot[data-fly-in] img,
+  :root[data-fly-ready] .event[data-fly-in] img {
+    transition: scale 1.2s var(--lm-fly-ease) var(--lm-fly-delay, 0s);
+  }
+}
+
+/* Hạt nảy lên (thẻ xếp chồng): từ nhỏ xíu phồng quá cỡ một chút rồi về đúng cỡ. */
+@keyframes lmPearlPop {
+  0% {
+    opacity: 0;
+    scale: .2;
+  }
+
+  70% {
+    opacity: 1;
+    scale: 1.18;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* Chuỗi trân châu lộ dần từ trên xuống (thẻ xếp chồng). Dùng clip-path (cắt), không dùng scale (kéo giãn)
+   như sợi dây, vì kéo giãn làm các chấm tròn bị ép thành vạch.
+   Chuỗi chỉ là 1 dải mỏng nên cắt lại mỗi lần cuộn rất nhẹ. */
+@keyframes lmRevealY {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes lmDrawX {
+  from {
+    scale: 0 1;
+  }
+
+  to {
+    scale: 1 1;
+  }
+}
+
+/* 5. Thẻ phần Dấu ấn, Giải pháp và Định hướng: rê chuột thì thẻ nhích lên 6px, bóng đổ đậm hơn,
+      viền xanh rõ hơn (giống 5 bước BID). Chỉ CSS.
+      - Chỉ trên máy có chuột (hover: hover): điện thoại chạm vào thẻ không bị kẹt ở trạng thái nhích lên.
+      - Dùng translate (không dùng transform) để không đè hiệu ứng phóng to khi cuộn (scale).
+      - Máy bật "giảm chuyển động": thẻ không nhích, chỉ đổi bóng và viền. */
+@media (hover: hover) {
+  .directionCard,
+  .solutionCard,
+  .missionCard {
+    transition:
+      translate .45s cubic-bezier(.2, .7, .2, 1),
+      box-shadow .3s ease,
+      border-color .3s ease;
+  }
+
+  .directionCard:hover,
+  .solutionCard:hover,
+  .missionCard:hover {
+    border-color: rgba(0, 90, 159, .20);
+    box-shadow: 0 26px 50px rgba(22, 45, 60, .13);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .directionCard:hover,
+  .solutionCard:hover,
+  .missionCard:hover {
+    translate: 0 -6px;
+  }
+}
+
+/* 6. Ảnh phần Câu chuyện (Gấu LerMao ghi chép công thức) lúc cuộn qua. Chỉ CSS.
+      (Cuộn tới thì khung ảnh bay từ mép trái vào: xem mục 4b.)
+      - Khi mép trên khung đã ra khỏi màn hình 1/4 khung, khung mờ dần còn 35% và thu nhỏ còn 94%
+        (fade out), đi theo tay cuộn; cuộn ngược lên thì hiện lại.
+      - Chỉ giữ trạng thái cuối (fill forwards): trước khi tới lượt, khung hiện đủ bình thường. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .storyVisual {
+      animation: lmStoryOut linear forwards;
+      animation-timeline: view();
+      animation-range: exit 25% exit 100%;
+    }
+  }
+}
+
+@keyframes lmStoryOut {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+
+  to {
+    opacity: .35;
+    scale: .94;
+  }
+}
+
+/* ---------- VÙNG BẤM CHO NGÓN TAY (điện thoại, máy tính bảng) ----------
+   Các link chữ nhỏ chỉ cao 17–23px, ngón tay dễ bấm trượt. Nới vùng bấm thêm 8px phía trên và dưới.
+   Link nằm trong dòng chữ nên phần nới không đẩy chữ xung quanh, giao diện không đổi.
+   Chỉ áp dụng khi màn hình cảm ứng (pointer: coarse), máy dùng chuột giữ như cũ. */
+@media (pointer: coarse) {
+  .breadcrumbLink,
+  .quoteBy .textLink,
+  .titleLink,
+  .materialLink,
+  .ecoLink {
+    padding-block: 8px;
+  }
+
+  /* Vạch xanh dưới tên mục neo theo mép dưới của link: bù lại 8px vừa nới (-3px + 8px). */
+  .ecoLink::after {
+    bottom: 5px;
+  }
+}
+
+/* ---------- TRÌNH DUYỆT CŨ ----------
+   Safari 15 (iPhone 6s, 7, SE đời đầu; iPad Air 2, mini 4) chưa có 2 tính năng trang đang dùng.
+   Trình duyệt mới bỏ qua cả mục này. */
+
+/* Chưa có overflow: clip: dùng hidden, nếu không ảnh mất bo góc và trang bị kéo ngang. Trình duyệt mới không
+   dùng hidden vì làm hỏng hiệu ứng khi cuộn (xem đầu mục "HIỆU ỨNG"). Thêm khung mới có overflow: clip thì
+   thêm tên khung vào đây. */
+@supports not (overflow: clip) {
+  .hero,
+  .visualStage,
+  .heroImageFrame,
+  .story,
+  .storyVisual,
+  .storyVisualFrame,
+  .pillar,
+  .quote,
+  .journey,
+  .milestoneImageFrame,
+  .rd,
+  .solutionCard,
+  .direction,
+  .directionGalleryFrame,
+  .directionCard,
+  .eventMedia,
+  .missionCard,
+  .missionImageWrap,
+  .ctaBox {
+    overflow: hidden;
+  }
+}
+
+/* Chưa có đơn vị cqw: tính cỡ sơ đồ quỹ đạo theo bề ngang màn hình. 104px = lề trang 40 + khe giữa 2 cột 64;
+   cột sơ đồ chiếm 54% phần còn lại (.ecosystemWrap: 1.08fr trên tổng 2fr). */
+@supports not (width: 1cqw) {
+  .orbitStage {
+    --u: min(.94px, (100vw - 104px) * .54 / 640);
+  }
+
+  @media (max-width: 980px) {
+    .orbitStage {
+      --u: min(1px, (100vw - 40px) / 640);
+    }
+  }
+}
+
+/* ---------- GIẢM CHUYỂN ĐỘNG ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition: none;
+    transform: none !important;
+  }
+
+  .orbit {
+    --orbit-nodes: paused;
+    --orbit-rest: paused;
+  }
+
+  .ecoLink::after,
+  .navLink::after {
+    transition: none;
+  }
+}
